@@ -1,0 +1,13 @@
+DevVault — Third-Party Notices
+
+This project integrates external security and analysis tools via isolated
+container images (never vendored directly into this repository). Each tool
+retains its own license:
+
+- Anchore Syft: Apache License 2.0 (https://github.com/anchore/syft)
+- Google OSV-Scanner: Apache License 2.0 (https://github.com/google/osv-scanner)
+- Betterleaks: MIT License (https://github.com/betterleaks/betterleaks)
+- Semgrep Community Edition (engine): LGPL-2.1 (https://github.com/semgrep/semgrep)
+  * Note: DevVault does NOT bundle Semgrep's maintained commercial ruleset.
+    Custom baseline rules under `analyzers/semgrep/rules/` are authored by
+    DevVault and released under the MIT License.
