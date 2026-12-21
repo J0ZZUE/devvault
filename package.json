@@ -1,15 +1,24 @@
 {
-  "name": "devvault-validation-pilot",
+  "name": "devvault",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Piloto de validación técnica previo al desarrollo de DevVault v1.0",
+  "description": "DevVault — Repository Intelligence Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "engines": {
     "node": ">=22.0.0"
   },
   "scripts": {
     "test:pilot": "node --test pilot/scan-runner/test/*.test.mjs",
     "pilot:run": "node pilot/scan-runner/run-pilot.mjs",
-    "pilot:corpus:git": "node scripts/init-corpus-artifacts.mjs"
+    "pilot:corpus:git": "node scripts/init-corpus-artifacts.mjs",
+    "infra:up": "docker compose -f infrastructure/compose/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infrastructure/compose/docker-compose.yml down",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test:pilot && npm run test --workspaces --if-present"
   }
 }

@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --dv-bg: #0b0d12;
+  --dv-surface: rgba(18, 22, 32, 0.82);
+  --dv-surface-solid: #121620;
+  --dv-surface-elevated: #181d2a;
+  --dv-border: rgba(255, 255, 255, 0.08);
+  --dv-text: #f3f5f8;
+  --dv-text-muted: #98a2b3;
+  --dv-accent: #3b82f6;
+  --dv-accent-secondary: #6366f1;
+  --dv-success: #22c55e;
+  --dv-warning: #f59e0b;
+  --dv-critical: #ef4444;
+  --dv-glass-blur: 16px;
+}
+
+[data-theme="light"] {
+  --dv-bg: #f8f9fb;
+  --dv-surface: rgba(255, 255, 255, 0.84);
+  --dv-surface-solid: #ffffff;
+  --dv-surface-elevated: #f1f4f9;
+  --dv-border: rgba(15, 23, 42, 0.09);
+  --dv-text: #0f172a;
+  --dv-text-muted: #475569;
+  --dv-accent: #2563eb;
+  --dv-accent-secondary: #4f46e5;
+  --dv-success: #16a34a;
+  --dv-warning: #d97706;
+  --dv-critical: #dc2626;
+  --dv-glass-blur: 16px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--dv-bg);
+  color: var(--dv-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dv-glass {
+  background: var(--dv-surface);
+  backdrop-filter: blur(var(--dv-glass-blur));
+  -webkit-backdrop-filter: blur(var(--dv-glass-blur));
+  border-color: var(--dv-border);
+}
+
+.dv-card {
+  background: var(--dv-surface-solid);
+  border: 1px solid var(--dv-border);
+  border-radius: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
