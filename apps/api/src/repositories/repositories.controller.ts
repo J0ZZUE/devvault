@@ -7,9 +7,9 @@ import { RepositoriesService } from './repositories.service.js';
 
 const ImportRepositorySchema = z.object({
   fullName: z.string().trim().min(3).max(200),
-  externalId: z.string().trim().min(1),
-  defaultBranch: z.string().trim().min(1).default('main'),
-  isPrivate: z.boolean().default(false),
+  externalId: z.string().trim().min(1).optional(),
+  defaultBranch: z.string().trim().min(1).optional(),
+  isPrivate: z.boolean().optional(),
   installationId: z.string().optional(),
   description: z.string().max(500).optional(),
 });

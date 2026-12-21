@@ -16,7 +16,7 @@ export class AnalysesService {
     workspaceId: string,
     repositoryId: string,
     actorUserId: string,
-    input: { profile: string; branch: string; modules: string[]; fixtureId: string }
+    input: { profile: string; branch: string; modules: string[]; fixtureId?: string }
   ) {
     const repo = await this.prisma.repository.findFirst({
       where: { id: repositoryId, workspaceId },
@@ -31,7 +31,7 @@ export class AnalysesService {
         requestedByUserId: actorUserId,
         profile: input.profile,
         branch: input.branch,
-        fixtureId: input.fixtureId,
+        fixtureId: input.fixtureId ?? null,
         status: AnalysisRunStatus.QUEUED,
         requestedModules: input.modules,
       },

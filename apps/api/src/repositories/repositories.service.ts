@@ -43,19 +43,52 @@ export class RepositoriesService {
     actorUserId: string,
     input: {
       fullName: string;
-      externalId: string;
-      defaultBranch: string;
-      isPrivate: boolean;
+      externalId?: string;
+      defaultBranch?: string;
+      isPrivate?: boolean;
       installationId?: string;
       description?: string;
     }
   ) {
+    let externalId = input.externalId;
+    let fullName = input.fullName;
+    let defaultBranch = input.defaultBranch ?? 'main';
+    let isPrivate = input.isPrivate ?? false;
+    let description = input.description ?? null;
+
+    if (!externalId) {
+      const ghRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(fullName).replace('%2F', '/')}`, {
+        headers: {
+          Accept: 'application/vnd.github+json',
+          'User-Agent': 'DevVault-Scanner/1.0',
+          'X-GitHub-Api-Version': '2022-11-28',
+        },
+      });
+      if (!ghRes.ok) {
+        throw new NotFoundException(
+          `No se pudo obtener metadatos de GitHub para "${fullName}" (HTTP ${ghRes.status}). Verifica el nombre o ingresa el ID manualmente.`
+        );
+      }
+      const meta = (await ghRes.json()) as {
+        id: number;
+        full_name: string;
+        default_branch: string;
+        private: boolean;
+        description: string | null;
+      };
+      externalId = String(meta.id);
+      fullName = meta.full_name;
+      defaultBranch = input.defaultBranch ?? meta.default_branch;
+      isPrivate = meta.private;
+      description = meta.description;
+    }
+
     const existing = await this.prisma.repository.findUnique({
       where: {
         workspaceId_provider_externalId: {
           workspaceId,
           provider: GitProvider.GITHUB,
-          externalId: input.externalId,
+          externalId,
         },
       },
     });
@@ -68,14 +101,14 @@ export class RepositoriesService {
         workspaceId,
         installationId: input.installationId ?? null,
         provider: GitProvider.GITHUB,
-        externalId: input.externalId,
-        fullName: input.fullName,
-        defaultBranch: input.defaultBranch,
-        isPrivate: input.isPrivate,
-        description: input.description ?? null,
+        externalId,
+        fullName,
+        defaultBranch,
+        isPrivate,
+        description,
         branches: {
           create: {
-            name: input.defaultBranch,
+            name: defaultBranch,
             isDefault: true,
           },
         },
@@ -113,7 +146,7 @@ export class RepositoriesService {
       },
     });
 
-    if (!this.githubApp.isConfigured() || !repo.installation) {
+    if ((!this.githubApp.isConfigured() || !repo.installation) && repo.isPrivate) {
       return this.prisma.syncJob.update({
         where: { id: job.id },
         data: {
@@ -125,10 +158,33 @@ export class RepositoriesService {
     }
 
     try {
-      const meta = await this.githubApp.fetchRepositoryMetadata(
-        repo.installation.externalInstallationId,
-        repo.fullName
-      );
+      let meta: {
+        full_name: string;
+        default_branch: string;
+        private: boolean;
+        description: string | null;
+      };
+      if (this.githubApp.isConfigured() && repo.installation) {
+        meta = await this.githubApp.fetchRepositoryMetadata(
+          repo.installation.externalInstallationId,
+          repo.fullName
+        );
+      } else {
+        const res = await fetch(
+          `https://api.github.com/repos/${encodeURIComponent(repo.fullName).replace('%2F', '/')}`,
+          {
+            headers: {
+              Accept: 'application/vnd.github+json',
+              'User-Agent': 'DevVault-Scanner/1.0',
+              'X-GitHub-Api-Version': '2022-11-28',
+            },
+          }
+        );
+        if (!res.ok) {
+          throw new Error(`GitHub API HTTP ${res.status}`);
+        }
+        meta = (await res.json()) as typeof meta;
+      }
       await this.prisma.repository.update({
         where: { id: repo.id },
         data: {

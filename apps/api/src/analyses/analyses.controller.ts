@@ -21,7 +21,7 @@ const RequestAnalysisSchema = z.object({
   profile: z.enum(['quick', 'standard', 'deep', 'custom']).default('standard'),
   branch: z.string().trim().min(1).default('main'),
   modules: z.array(z.enum(['syft', 'semgrep-ce', 'betterleaks'])).min(1).default(['syft']),
-  fixtureId: z.string().trim().min(1).default('T-02-ts-deps'),
+  fixtureId: z.string().trim().min(1).optional(),
 });
 
 const UpdateFindingStatusSchema = z.object({

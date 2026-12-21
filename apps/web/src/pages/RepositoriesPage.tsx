@@ -8,9 +8,16 @@ interface RepoItem {
   externalId: string;
   defaultBranch: string;
   isPrivate: boolean;
+  description: string | null;
   lastSyncedAt: string | null;
   syncJobs: { id: string; status: string; trigger: string; errorMessage: string | null }[];
 }
+
+const AVAILABLE_MODULES = [
+  { id: 'syft', label: 'Syft (SBOM)' },
+  { id: 'semgrep-ce', label: 'Semgrep CE (SAST)' },
+  { id: 'betterleaks', label: 'Betterleaks (Secretos)' },
+] as const;
 
 export function RepositoriesPage({ workspace }: { workspace: WorkspaceSummary }) {
   const [repos, setRepos] = useState<RepoItem[]>([]);
@@ -19,8 +26,9 @@ export function RepositoriesPage({ workspace }: { workspace: WorkspaceSummary })
   const [showImport, setShowImport] = useState(false);
 
   const [fullName, setFullName] = useState('');
-  const [externalId, setExternalId] = useState('');
-  const [defaultBranch, setDefaultBranch] = useState('main');
+  const [branchOverride, setBranchOverride] = useState('');
+  const [selectedModules, setSelectedModules] = useState<string[]>(['syft', 'semgrep-ce', 'betterleaks']);
+  const [activeRunId, setActiveRunId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
 
@@ -41,19 +49,63 @@ export function RepositoriesPage({ workspace }: { workspace: WorkspaceSummary })
     void load();
   }, [load]);
 
+  useEffect(() => {
+    if (!activeRunId) return;
+    const timer = setInterval(() => {
+      void apiRequest<{
+        id: string;
+        status: string;
+        errorMessage: string | null;
+        findings: unknown[];
+        sbomArtifacts: { componentCount: number }[];
+      }>(`/workspaces/${workspace.id}/analyses/${activeRunId}`)
+        .then((run) => {
+          if (['COMPLETED', 'PARTIAL', 'FAILED', 'CANCELLED'].includes(run.status)) {
+            setActiveRunId(null);
+            if (run.status === 'FAILED') {
+              setError(run.errorMessage ?? 'El análisis falló.');
+            } else {
+              const comps = run.sbomArtifacts[0]?.componentCount ?? 0;
+              setFeedback(
+                `Análisis ${run.status}: ${run.findings.length} hallazgos · ${comps} componentes SBOM.`
+              );
+            }
+            void load();
+          } else {
+            setFeedback(`Análisis en progreso (${run.status})...`);
+          }
+        })
+        .catch(() => setActiveRunId(null));
+    }, 2000);
+    return () => clearInterval(timer);
+  }, [activeRunId, workspace.id, load]);
+
+  function toggleModule(id: string) {
+    setSelectedModules((prev) =>
+      prev.includes(id)
+        ? prev.length > 1
+          ? prev.filter((m) => m !== id)
+          : prev
+        : [...prev, id]
+    );
+  }
+
   async function handleImport(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
     setFeedback(null);
     try {
-      await apiRequest(`/workspaces/${workspace.id}/repositories/import`, {
+      const repo = await apiRequest<RepoItem>(`/workspaces/${workspace.id}/repositories/import`, {
         method: 'POST',
-        body: JSON.stringify({ fullName, externalId, defaultBranch, isPrivate: false }),
+        body: JSON.stringify({
+          fullName: fullName.trim(),
+          ...(branchOverride.trim() ? { defaultBranch: branchOverride.trim() } : {}),
+        }),
       });
       setFullName('');
-      setExternalId('');
+      setBranchOverride('');
       setShowImport(false);
-      setFeedback('Repositorio importado en el catálogo.');
+      setFeedback(`Repositorio "${repo.fullName}" importado (rama ${repo.defaultBranch}).`);
       await load();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Error importando repositorio');
@@ -79,22 +131,23 @@ export function RepositoriesPage({ workspace }: { workspace: WorkspaceSummary })
     }
   }
 
-  async function handleAnalyze(repoId: string) {
+  async function handleAnalyze(repo: RepoItem) {
     setError(null);
-    setFeedback(null);
+    setFeedback('Descargando snapshot real de GitHub y encolando análisis...');
     try {
       const run = await apiRequest<{ analysisRunId: string; status: string }>(
-        `/workspaces/${workspace.id}/repositories/${repoId}/analyses`,
+        `/workspaces/${workspace.id}/repositories/${repo.id}/analyses`,
         {
           method: 'POST',
           body: JSON.stringify({
             profile: 'standard',
-            modules: ['syft'],
-            fixtureId: 'T-02-ts-deps',
+            branch: repo.defaultBranch,
+            modules: selectedModules,
           }),
         }
       );
-      setFeedback(`Análisis encolado (${run.status}): ${run.analysisRunId}`);
+      setActiveRunId(run.analysisRunId);
+      setFeedback(`Análisis real encolado (${run.status}): ${run.analysisRunId}`);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Error encolando análisis');
     }
@@ -129,6 +182,28 @@ export function RepositoriesPage({ workspace }: { workspace: WorkspaceSummary })
           {error ?? feedback}
         </div>
       )}
+
+      <section className="dv-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--dv-text-muted)' }}>
+          Analizadores para escaneo real:
+        </span>
+        <div className="flex flex-wrap gap-2">
+          {AVAILABLE_MODULES.map((m) => {
+            const active = selectedModules.includes(m.id);
+            return (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => toggleModule(m.id)}
+                className={`dv-badge transition-colors ${active ? 'dv-badge-info' : 'dv-badge-neutral'}`}
+              >
+                {active ? '✓ ' : '+ '}
+                {m.label}
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       <section className="flex flex-wrap items-center justify-between gap-4">
         <div
@@ -185,7 +260,7 @@ export function RepositoriesPage({ workspace }: { workspace: WorkspaceSummary })
               onClick={() => setShowImport((v) => !v)}
               className="dv-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs"
             >
-              <Plus size={14} /> Importar repositorio
+              <Plus size={14} /> Importar de GitHub
             </button>
           )}
         </div>
@@ -193,8 +268,11 @@ export function RepositoriesPage({ workspace }: { workspace: WorkspaceSummary })
 
       {canImport && showImport && (
         <section className="dv-card p-5">
-          <h2 className="dv-font-headline text-[22px]">Importar repositorio autorizado</h2>
-          <form onSubmit={(e) => void handleImport(e)} className="mt-3 grid gap-3 sm:grid-cols-4">
+          <h2 className="dv-font-headline text-[22px]">Importar repositorio real de GitHub</h2>
+          <p className="mt-1 text-xs" style={{ color: 'var(--dv-text-muted)' }}>
+            Ingresa <code>owner/repo</code> (por ejemplo <code>expressjs/express</code>). DevVault obtiene el ID, rama y descripción reales desde GitHub.
+          </p>
+          <form onSubmit={(e) => void handleImport(e)} className="mt-3 grid gap-3 sm:grid-cols-3">
             <input
               type="text"
               required
@@ -205,18 +283,9 @@ export function RepositoriesPage({ workspace }: { workspace: WorkspaceSummary })
             />
             <input
               type="text"
-              required
-              placeholder="GitHub Repo ID"
-              value={externalId}
-              onChange={(e) => setExternalId(e.target.value)}
-              className="dv-input px-3 py-2 text-sm"
-            />
-            <input
-              type="text"
-              required
-              placeholder="Rama"
-              value={defaultBranch}
-              onChange={(e) => setDefaultBranch(e.target.value)}
+              placeholder="Rama (opcional, auto-detecta)"
+              value={branchOverride}
+              onChange={(e) => setBranchOverride(e.target.value)}
               className="dv-input px-3 py-2 text-sm"
             />
             <button type="submit" className="dv-btn-primary px-4 py-2 text-sm">
@@ -227,7 +296,8 @@ export function RepositoriesPage({ workspace }: { workspace: WorkspaceSummary })
       )}
 
       {visibleRepos.length === 0 ? (
-        <section className="dv-card p-10 text-center">
+        <section className="dv-empty-state">
+          <FolderGit2 size={24} style={{ color: 'var(--dv-primary)' }} />
           <p className="text-sm" style={{ color: 'var(--dv-text-muted)' }}>
             No hay repositorios que coincidan con el filtro actual.
           </p>
@@ -261,40 +331,23 @@ export function RepositoriesPage({ workspace }: { workspace: WorkspaceSummary })
                   </div>
 
                   <span
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-                    style={{
-                      background: isFailed ? 'var(--dv-warning-container)' : 'var(--dv-success-container)',
-                      color: isFailed ? 'var(--dv-on-warning-container)' : 'var(--dv-on-success-container)',
-                    }}
+                    className={`dv-badge shrink-0 ${isFailed ? 'dv-badge-warning' : 'dv-badge-success'}`}
                   >
                     {isFailed ? <AlertCircle size={12} /> : <CheckCircle2 size={12} />}
                     {isFailed ? 'Alerta sync' : 'Listo'}
                   </span>
                 </header>
 
+                {repo.description && (
+                  <p className="line-clamp-2 text-xs" style={{ color: 'var(--dv-text-muted)' }}>
+                    {repo.description}
+                  </p>
+                )}
+
                 <div className="flex items-center justify-between">
                   <span className="text-xs" style={{ color: 'var(--dv-text-muted)' }}>
-                    {lastJob ? `Último sync: ${lastJob.status}` : 'Sin sincronizar todavía'}
+                    {lastJob ? `Último sync: ${lastJob.status}` : 'Listo para analizar'}
                   </span>
-                  <svg
-                    className="h-5 w-16"
-                    style={{ color: isFailed ? 'var(--dv-warning)' : 'var(--dv-primary)' }}
-                    viewBox="0 0 64 20"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d={
-                        isFailed
-                          ? 'M2 12 L14 14 L26 10 L38 15 L50 11 L62 13'
-                          : 'M2 15 L14 13 L26 14 L38 9 L50 7 L62 5'
-                      }
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
                 </div>
 
                 {canSync && (
@@ -304,10 +357,11 @@ export function RepositoriesPage({ workspace }: { workspace: WorkspaceSummary })
                   >
                     <button
                       type="button"
-                      onClick={() => void handleAnalyze(repo.id)}
-                      className="dv-btn-primary inline-flex flex-1 items-center justify-center gap-1.5 px-3 py-1.5 text-xs"
+                      disabled={Boolean(activeRunId)}
+                      onClick={() => void handleAnalyze(repo)}
+                      className="dv-btn-primary inline-flex flex-1 items-center justify-center gap-1.5 px-3 py-1.5 text-xs disabled:opacity-60"
                     >
-                      <Play size={12} /> Analizar (Syft)
+                      <Play size={12} /> Analizar ahora
                     </button>
                     <button
                       type="button"

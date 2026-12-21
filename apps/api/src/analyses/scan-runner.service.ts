@@ -182,8 +182,7 @@ export class ScanRunnerService {
     });
   }
 
-  async executeModule(analyzerId: string, fixtureId: string): Promise<ScanModuleResult> {
-    const snapshotPath = this.resolveFixturePath(fixtureId);
+  async executeModule(analyzerId: string, snapshotPath: string): Promise<ScanModuleResult> {
     const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dv-scan-out-'));
     const start = Date.now();
 
