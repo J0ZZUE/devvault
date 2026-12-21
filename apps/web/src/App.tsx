@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AppShell, type NavItemId } from './components/AppShell';
 import { apiRequest, type AuthUser, type MeResponse, type WorkspaceSummary } from './lib/api';
+import { AssistantPage } from './pages/AssistantPage';
 import { AuthPage } from './pages/AuthPage';
 import { DependenciesPage } from './pages/DependenciesPage';
 import { IntegrationsPage } from './pages/IntegrationsPage';
@@ -128,6 +129,8 @@ export function App() {
         <DependenciesPage workspace={activeWorkspace} />
       ) : activeNav === 'reports' && activeWorkspace ? (
         <ReportsPage workspace={activeWorkspace} />
+      ) : activeNav === 'assistant' && activeWorkspace ? (
+        <AssistantPage workspace={activeWorkspace} />
       ) : activeNav === 'integrations' && activeWorkspace ? (
         <IntegrationsPage workspace={activeWorkspace} />
       ) : activeNav === 'settings' && activeWorkspace ? (
