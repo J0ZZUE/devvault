@@ -1,3 +1,4 @@
+import { Bot, Lock, Plus, Send, ShieldCheck, Sparkles } from 'lucide-react';
 import React, { useCallback, useEffect, useState } from 'react';
 import { ApiError, apiRequest, type WorkspaceSummary } from '../lib/api';
 
@@ -19,6 +20,12 @@ interface AiMessage {
   references: { type: string; id: string; label: string }[];
   createdAt: string;
 }
+
+const QUICK_PROMPTS = [
+  '¿Cuáles son los principales riesgos del workspace?',
+  'Resume el estado del inventario SBOM.',
+  '¿Qué cambió en la última ejecución?',
+];
 
 export function AssistantPage({ workspace }: { workspace: WorkspaceSummary }) {
   const [settings, setSettings] = useState<AiSettings | null>(null);
@@ -76,9 +83,7 @@ export function AssistantPage({ workspace }: { workspace: WorkspaceSummary }) {
         body: JSON.stringify({ aiEnabled: enabled }),
       });
       setSettings(s);
-      if (enabled) {
-        await loadSettings();
-      }
+      if (enabled) await loadSettings();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'No se pudo actualizar la configuración IA');
     }
@@ -98,16 +103,15 @@ export function AssistantPage({ workspace }: { workspace: WorkspaceSummary }) {
     }
   }
 
-  async function handleSend(e: React.FormEvent) {
-    e.preventDefault();
-    if (!input.trim()) return;
+  async function sendText(text: string) {
+    if (!text.trim()) return;
     setError(null);
     try {
       let targetId = activeConvId;
       if (!targetId) {
         const conv = await apiRequest<AiConversation>(`/workspaces/${workspace.id}/ai/conversations`, {
           method: 'POST',
-          body: JSON.stringify({ title: input.trim().slice(0, 60) }),
+          body: JSON.stringify({ title: text.trim().slice(0, 60) }),
         });
         setConversations((prev) => [conv, ...prev]);
         setActiveConvId(conv.id);
@@ -115,7 +119,7 @@ export function AssistantPage({ workspace }: { workspace: WorkspaceSummary }) {
       }
       await apiRequest(`/workspaces/${workspace.id}/ai/conversations/${targetId}/messages`, {
         method: 'POST',
-        body: JSON.stringify({ content: input.trim() }),
+        body: JSON.stringify({ content: text.trim() }),
       });
       setInput('');
       await loadMessages();
@@ -124,135 +128,207 @@ export function AssistantPage({ workspace }: { workspace: WorkspaceSummary }) {
     }
   }
 
+  async function handleSend(e: React.FormEvent) {
+    e.preventDefault();
+    await sendText(input);
+  }
+
   if (!settings?.aiEnabled) {
     return (
-      <div className="dv-card p-6">
-        <h2 className="text-base font-semibold">AI Assistant (desactivado por defecto)</h2>
-        <p className="mt-2 text-sm" style={{ color: 'var(--dv-text-muted)' }}>
-          Por privacidad, el Asistente IA inicia desactivado en cada workspace. Al habilitarlo, opera únicamente sobre hallazgos, ejecuciones y SBOMs verificables de DevVault sin enviar código privado a proveedores externos.
-        </p>
+      <section className="dv-card p-8">
+        <div className="flex items-start gap-4">
+          <div
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
+            style={{
+              background: 'color-mix(in srgb, var(--dv-primary-container) 22%, transparent)',
+              color: 'var(--dv-primary)',
+            }}
+          >
+            <Bot size={22} />
+          </div>
+          <div>
+            <h2 className="dv-font-headline text-[28px] leading-tight">
+              AI Assistant (desactivado por defecto)
+            </h2>
+            <p className="mt-1.5 max-w-2xl text-sm" style={{ color: 'var(--dv-text-muted)' }}>
+              Por política de privacidad, el asistente inicia deshabilitado en cada workspace.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {[
+            { icon: Lock, title: 'Sin envío externo', desc: 'El código privado nunca sale hacia proveedores externos de IA.' },
+            { icon: ShieldCheck, title: 'Anti prompt-injection', desc: 'Sanitiza entradas no confiables y redacta patrones de secretos.' },
+            { icon: Sparkles, title: 'Solo evidencia real', desc: 'Cada respuesta cita hallazgos, ejecuciones y SBOMs verificados.' },
+          ].map(({ icon: Icon, title, desc }) => (
+            <div
+              key={title}
+              className="rounded-xl border p-4"
+              style={{ borderColor: 'var(--dv-border)', background: 'var(--dv-surface)' }}
+            >
+              <Icon size={16} style={{ color: 'var(--dv-primary)' }} />
+              <div className="mt-2 text-xs font-semibold">{title}</div>
+              <p className="mt-1 text-xs" style={{ color: 'var(--dv-text-muted)' }}>
+                {desc}
+              </p>
+            </div>
+          ))}
+        </div>
+
         {error && (
-          <div role="alert" className="mt-3 text-xs" style={{ color: 'var(--dv-critical)' }}>
+          <div
+            role="alert"
+            className="mt-4 rounded-xl border px-3.5 py-2.5 text-xs"
+            style={{
+              borderColor: 'var(--dv-critical)',
+              color: 'var(--dv-on-critical-container)',
+              background: 'var(--dv-critical-container)',
+            }}
+          >
             {error}
           </div>
         )}
+
         {canToggle && (
           <button
             type="button"
             onClick={() => void toggleAi(true)}
-            className="mt-4 rounded-lg px-4 py-2 text-sm font-medium text-white"
-            style={{ background: 'var(--dv-accent)' }}
+            className="dv-btn-primary mt-6 px-5 py-2.5 text-sm"
           >
             Habilitar AI Assistant en este workspace
           </button>
         )}
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className="space-y-4">
-      {error && (
-        <div
-          role="alert"
-          className="rounded-xl border px-4 py-3 text-sm"
-          style={{
-            borderColor: 'var(--dv-critical)',
-            color: 'var(--dv-critical)',
-            background: 'var(--dv-surface-solid)',
-          }}
-        >
-          {error}
-        </div>
-      )}
-
-      <div className="dv-card flex items-center justify-between p-4">
-        <div>
-          <h2 className="text-base font-semibold">AI Assistant (basado en evidencia)</h2>
-          <p className="text-xs" style={{ color: 'var(--dv-text-muted)' }}>
-            Sin envío a proveedores externos · {conversations.length} conversaciones
-          </p>
-        </div>
-        <div className="flex gap-2">
+    <div className="grid gap-6 lg:grid-cols-12">
+      <aside className="dv-card flex flex-col gap-3 p-4 lg:col-span-4">
+        <div className="flex items-center justify-between">
+          <h2 className="dv-font-headline text-[22px]">Conversaciones</h2>
           <button
             type="button"
             onClick={() => void createConversation()}
-            className="rounded-lg border px-3 py-1.5 text-xs"
-            style={{ borderColor: 'var(--dv-border)', color: 'var(--dv-text)' }}
+            className="dv-btn-secondary inline-flex items-center gap-1 px-2.5 py-1.5 text-xs"
           >
-            Nueva conversación
+            <Plus size={13} /> Nueva
           </button>
-          {canToggle && (
-            <button
-              type="button"
-              onClick={() => void toggleAi(false)}
-              className="rounded-lg border px-3 py-1.5 text-xs"
-              style={{ borderColor: 'var(--dv-critical)', color: 'var(--dv-critical)' }}
-            >
-              Desactivar
-            </button>
+        </div>
+
+        <div className="flex-1 space-y-1.5">
+          {conversations.length === 0 ? (
+            <p className="py-4 text-xs" style={{ color: 'var(--dv-text-muted)' }}>
+              Inicia tu primera consulta sobre el workspace.
+            </p>
+          ) : (
+            conversations.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => setActiveConvId(c.id)}
+                className="w-full rounded-xl border px-3 py-2.5 text-left text-xs transition-colors"
+                style={{
+                  borderColor: c.id === activeConvId ? 'var(--dv-primary)' : 'var(--dv-border)',
+                  background: c.id === activeConvId ? 'var(--dv-surface-high)' : 'var(--dv-surface)',
+                }}
+              >
+                <div className="truncate font-medium">{c.title}</div>
+                <div className="dv-font-mono mt-0.5 text-[10px]" style={{ color: 'var(--dv-text-muted)' }}>
+                  {new Date(c.updatedAt).toLocaleString()}
+                </div>
+              </button>
+            ))
           )}
         </div>
-      </div>
 
-      <div className="dv-card space-y-3 p-5">
-        {messages.length === 0 ? (
-          <p className="text-sm" style={{ color: 'var(--dv-text-muted)' }}>
-            Pregunta sobre los hallazgos, el último análisis o los componentes SBOM del workspace.
-          </p>
-        ) : (
-          messages.map((m) => (
+        {canToggle && (
+          <button
+            type="button"
+            onClick={() => void toggleAi(false)}
+            className="dv-btn-danger w-full px-3 py-2 text-xs"
+          >
+            Desactivar IA
+          </button>
+        )}
+      </aside>
+
+      <section className="dv-card flex flex-col justify-between p-5 lg:col-span-8">
+        <div className="space-y-3">
+          {error && (
             <div
-              key={m.id}
-              className="rounded-xl border p-3 text-sm whitespace-pre-wrap"
+              role="alert"
+              className="rounded-xl border px-3.5 py-2.5 text-xs"
               style={{
-                borderColor: 'var(--dv-border)',
-                background: m.role === 'user' ? 'var(--dv-surface-elevated)' : 'var(--dv-surface-solid)',
+                borderColor: 'var(--dv-critical)',
+                color: 'var(--dv-on-critical-container)',
+                background: 'var(--dv-critical-container)',
               }}
             >
-              <div className="mb-1 text-[11px] font-semibold uppercase" style={{ color: 'var(--dv-text-muted)' }}>
-                {m.role}
-              </div>
-              <div>{m.content}</div>
-              {Array.isArray(m.references) && m.references.length > 0 && (
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {m.references.map((ref) => (
-                    <span
-                      key={`${ref.type}-${ref.id}`}
-                      className="rounded-md border px-2 py-0.5 text-[11px]"
-                      style={{ borderColor: 'var(--dv-border)', color: 'var(--dv-text-muted)' }}
-                    >
-                      {ref.label}
-                    </span>
-                  ))}
-                </div>
-              )}
+              {error}
             </div>
-          ))
-        )}
+          )}
 
-        <form onSubmit={(e) => void handleSend(e)} className="flex gap-2 pt-2">
+          {messages.length === 0 ? (
+            <div className="space-y-3 py-6">
+              <p className="text-sm" style={{ color: 'var(--dv-text-muted)' }}>
+                Elige una pregunta rápida o escribe tu consulta:
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {QUICK_PROMPTS.map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    onClick={() => void sendText(q)}
+                    className="dv-btn-secondary px-3 py-1.5 text-xs"
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            messages.map((m) => (
+              <div
+                key={m.id}
+                className="rounded-xl border p-4 text-sm whitespace-pre-wrap"
+                style={{
+                  borderColor: 'var(--dv-border)',
+                  background: m.role === 'user' ? 'var(--dv-surface-high)' : 'var(--dv-surface)',
+                }}
+              >
+                <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider" style={{ color: 'var(--dv-primary)' }}>
+                  {m.role === 'user' ? 'Tú' : 'DevVault Assistant'}
+                </div>
+                <div className="leading-relaxed">{m.content}</div>
+                {Array.isArray(m.references) && m.references.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {m.references.map((ref) => (
+                      <span key={`${ref.type}-${ref.id}`} className="dv-badge dv-badge-neutral dv-font-mono">
+                        {ref.label}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))
+          )}
+        </div>
+
+        <form onSubmit={(e) => void handleSend(e)} className="mt-4 flex gap-2 border-t pt-4" style={{ borderColor: 'var(--dv-border)' }}>
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ej: ¿Cuáles son los principales riesgos del workspace?"
-            className="flex-1 rounded-lg border px-3 py-2 text-sm outline-none"
-            style={{
-              borderColor: 'var(--dv-border)',
-              background: 'var(--dv-surface-elevated)',
-              color: 'var(--dv-text)',
-            }}
+            placeholder="Pregunta sobre hallazgos, análisis o SBOM..."
+            className="dv-input flex-1 px-3.5 py-2 text-sm"
           />
-          <button
-            type="submit"
-            className="rounded-lg px-4 py-2 text-sm font-medium text-white"
-            style={{ background: 'var(--dv-accent)' }}
-          >
-            Consultar
+          <button type="submit" className="dv-btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-sm">
+            <Send size={14} /> Consultar
           </button>
         </form>
-      </div>
+      </section>
     </div>
   );
 }

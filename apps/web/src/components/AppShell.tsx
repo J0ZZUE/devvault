@@ -205,15 +205,25 @@ export function AppShell({
                         onSelectNav(id);
                         setMobileOpen(false);
                       }}
-                      className="flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-[13px] font-medium transition-colors"
+                      className="dv-nav-item flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-[13px] font-medium transition-colors"
                       style={{
                         background: active ? 'var(--dv-surface-high)' : 'transparent',
                         borderColor: active ? 'var(--dv-border-strong)' : 'transparent',
                         color: active ? 'var(--dv-primary)' : 'var(--dv-text-muted)',
                       }}
                     >
+                      {active && <span className="dv-nav-active-rail" aria-hidden="true" />}
                       <span className="flex items-center gap-2.5">
-                        <Icon size={16} />
+                        <span
+                          className="inline-flex h-6 w-6 items-center justify-center rounded-lg"
+                          style={{
+                            background: active
+                              ? 'color-mix(in srgb, var(--dv-primary-container) 22%, transparent)'
+                              : 'transparent',
+                          }}
+                        >
+                          <Icon size={15} />
+                        </span>
                         <span>{label}</span>
                       </span>
 
@@ -382,9 +392,10 @@ export function AppShell({
                 type="button"
                 onClick={onToggleTheme}
                 aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-                className="dv-btn-secondary inline-flex h-9 w-9 items-center justify-center"
+                className="dv-btn-secondary inline-flex h-9 items-center gap-2 px-3 text-xs"
               >
-                {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+                {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+                <span className="hidden sm:inline">{theme === 'dark' ? 'Claro' : 'Oscuro'}</span>
               </button>
             </div>
           </div>

@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AppShell, type NavItemId } from './components/AppShell';
 import { apiRequest, type AuthUser, type MeResponse, type WorkspaceSummary } from './lib/api';
+import { ActivityPage } from './pages/ActivityPage';
 import { AssistantPage } from './pages/AssistantPage';
 import { AuthPage } from './pages/AuthPage';
 import { DependenciesPage } from './pages/DependenciesPage';
 import { IntegrationsPage } from './pages/IntegrationsPage';
 import { type HealthPayload, OverviewPage } from './pages/OverviewPage';
+import { QualityPage } from './pages/QualityPage';
 import { ReportsPage } from './pages/ReportsPage';
 import { RepositoriesPage } from './pages/RepositoriesPage';
 import { SecurityPage } from './pages/SecurityPage';
@@ -154,13 +156,18 @@ export function App() {
           error={error}
           health={health}
           onRetry={() => void fetchHealth()}
+          onNavigate={setActiveNav}
         />
       ) : activeNav === 'repositories' && activeWorkspace ? (
         <RepositoriesPage workspace={activeWorkspace} />
+      ) : activeNav === 'activity' && activeWorkspace ? (
+        <ActivityPage workspace={activeWorkspace} />
       ) : activeNav === 'security' && activeWorkspace ? (
         <SecurityPage workspace={activeWorkspace} />
+      ) : activeNav === 'quality' && activeWorkspace ? (
+        <QualityPage workspace={activeWorkspace} />
       ) : activeNav === 'dependencies' && activeWorkspace ? (
-        <DependenciesPage workspace={activeWorkspace} />
+        <DependenciesPage workspace={activeWorkspace} onNavigate={setActiveNav} />
       ) : activeNav === 'reports' && activeWorkspace ? (
         <ReportsPage workspace={activeWorkspace} />
       ) : activeNav === 'assistant' && activeWorkspace ? (
