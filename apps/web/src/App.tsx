@@ -12,12 +12,21 @@ import { SecurityPage } from './pages/SecurityPage';
 import { SettingsPage } from './pages/SettingsPage';
 
 export function App() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      const saved = localStorage.getItem('devvault-theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+      // ignorar
+    }
+    return 'dark';
+  });
   const [activeNav, setActiveNav] = useState<NavItemId>('overview');
   const [authLoading, setAuthLoading] = useState(true);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [workspaces, setWorkspaces] = useState<WorkspaceSummary[]>([]);
   const [activeWorkspaceId, setActiveWorkspaceId] = useState<string | null>(null);
+  const [navCounts, setNavCounts] = useState({ repositoriesCount: 0, openFindingsCount: 0 });
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -25,6 +34,11 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('devvault-theme', theme);
+    } catch {
+      // ignorar
+    }
   }, [theme]);
 
   const loadSession = useCallback(async () => {
@@ -65,6 +79,24 @@ export function App() {
     void loadSession();
     void fetchHealth();
   }, [loadSession, fetchHealth]);
+
+  useEffect(() => {
+    if (!activeWorkspaceId) {
+      setNavCounts({ repositoriesCount: 0, openFindingsCount: 0 });
+      return;
+    }
+    void apiRequest<{
+      repositoriesCount: number;
+      openFindingsBySeverity: Record<string, number>;
+    }>(`/workspaces/${activeWorkspaceId}/overview`)
+      .then((ov) => {
+        setNavCounts({
+          repositoriesCount: ov.repositoriesCount,
+          openFindingsCount: Object.values(ov.openFindingsBySeverity).reduce((a, b) => a + b, 0),
+        });
+      })
+      .catch(() => setNavCounts({ repositoriesCount: 0, openFindingsCount: 0 }));
+  }, [activeWorkspaceId]);
 
   async function handleLogout() {
     try {
@@ -112,6 +144,8 @@ export function App() {
       onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
       connectionLabel={connectionLabel}
       connectionOk={connectionOk}
+      repositoriesCount={navCounts.repositoriesCount}
+      openFindingsCount={navCounts.openFindingsCount}
     >
       {activeNav === 'overview' ? (
         <OverviewPage

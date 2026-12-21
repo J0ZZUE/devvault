@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { BrandMark } from '../components/BrandMark';
 import { ApiError, apiRequest, type AuthUser } from '../lib/api';
 
 interface AuthPageProps {
@@ -33,31 +34,23 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
   }
 
   return (
-    <div
-      className="flex min-h-screen items-center justify-center p-6"
-      style={{ background: 'var(--dv-bg)', color: 'var(--dv-text)' }}
-    >
-      <div className="dv-card w-full max-w-md p-7">
-        <div className="mb-6 flex items-center gap-3">
-          <div
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-sm font-semibold text-white"
-            style={{
-              background: 'linear-gradient(135deg, var(--dv-accent), var(--dv-accent-secondary))',
-            }}
-          >
-            DV
-          </div>
-          <div>
-            <h1 className="text-lg font-semibold tracking-tight">DevVault</h1>
-            <p className="text-xs" style={{ color: 'var(--dv-text-muted)' }}>
-              Repository Intelligence Platform
-            </p>
-          </div>
+    <div className="flex min-h-screen items-center justify-center p-6">
+      <div className="dv-card w-full max-w-md p-8">
+        <div className="mb-6">
+          <BrandMark />
+          <h1 className="dv-font-headline mt-5 text-[30px] leading-tight">
+            {mode === 'login' ? 'Bienvenido de vuelta' : 'Crea tu bóveda'}
+          </h1>
+          <p className="mt-1 text-sm" style={{ color: 'var(--dv-text-muted)' }}>
+            {mode === 'login'
+              ? 'Accede a tus repositorios, análisis y hallazgos verificados.'
+              : 'Inicia un workspace aislado con RBAC y auditoría desde el primer día.'}
+          </p>
         </div>
 
         <div
-          className="mb-5 grid grid-cols-2 rounded-lg p-1"
-          style={{ background: 'var(--dv-surface-elevated)' }}
+          className="mb-6 grid grid-cols-2 rounded-full border p-1"
+          style={{ background: 'var(--dv-surface)', borderColor: 'var(--dv-border)' }}
         >
           <button
             type="button"
@@ -65,9 +58,9 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
               setMode('login');
               setError(null);
             }}
-            className="rounded-md py-1.5 text-sm font-medium transition-colors"
+            className="rounded-full py-1.5 text-xs font-semibold transition-colors"
             style={{
-              background: mode === 'login' ? 'var(--dv-surface-solid)' : 'transparent',
+              background: mode === 'login' ? 'var(--dv-surface-high)' : 'transparent',
               color: mode === 'login' ? 'var(--dv-text)' : 'var(--dv-text-muted)',
             }}
           >
@@ -79,9 +72,9 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
               setMode('register');
               setError(null);
             }}
-            className="rounded-md py-1.5 text-sm font-medium transition-colors"
+            className="rounded-full py-1.5 text-xs font-semibold transition-colors"
             style={{
-              background: mode === 'register' ? 'var(--dv-surface-solid)' : 'transparent',
+              background: mode === 'register' ? 'var(--dv-surface-high)' : 'transparent',
               color: mode === 'register' ? 'var(--dv-text)' : 'var(--dv-text-muted)',
             }}
           >
@@ -92,7 +85,7 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
         <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
           {mode === 'register' && (
             <div>
-              <label htmlFor="dv-name" className="mb-1 block text-xs font-medium">
+              <label htmlFor="dv-name" className="mb-1.5 block text-xs font-semibold">
                 Nombre
               </label>
               <input
@@ -101,18 +94,13 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-lg border px-3 py-2 text-sm outline-none"
-                style={{
-                  borderColor: 'var(--dv-border)',
-                  background: 'var(--dv-surface-elevated)',
-                  color: 'var(--dv-text)',
-                }}
+                className="dv-input w-full px-3.5 py-2.5 text-sm"
               />
             </div>
           )}
 
           <div>
-            <label htmlFor="dv-email" className="mb-1 block text-xs font-medium">
+            <label htmlFor="dv-email" className="mb-1.5 block text-xs font-semibold">
               Correo electrónico
             </label>
             <input
@@ -121,17 +109,12 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border px-3 py-2 text-sm outline-none"
-              style={{
-                borderColor: 'var(--dv-border)',
-                background: 'var(--dv-surface-elevated)',
-                color: 'var(--dv-text)',
-              }}
+              className="dv-input w-full px-3.5 py-2.5 text-sm"
             />
           </div>
 
           <div>
-            <label htmlFor="dv-password" className="mb-1 block text-xs font-medium">
+            <label htmlFor="dv-password" className="mb-1.5 block text-xs font-semibold">
               Contraseña
             </label>
             <input
@@ -141,23 +124,18 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
               minLength={mode === 'register' ? 10 : 1}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border px-3 py-2 text-sm outline-none"
-              style={{
-                borderColor: 'var(--dv-border)',
-                background: 'var(--dv-surface-elevated)',
-                color: 'var(--dv-text)',
-              }}
+              className="dv-input w-full px-3.5 py-2.5 text-sm"
             />
           </div>
 
           {error && (
             <div
               role="alert"
-              className="rounded-lg border px-3 py-2 text-xs"
+              className="rounded-xl border px-3.5 py-2.5 text-xs"
               style={{
                 borderColor: 'var(--dv-critical)',
-                color: 'var(--dv-critical)',
-                background: 'var(--dv-surface-elevated)',
+                color: 'var(--dv-on-critical-container)',
+                background: 'var(--dv-critical-container)',
               }}
             >
               {error}
@@ -167,8 +145,7 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
-            style={{ background: 'var(--dv-accent)' }}
+            className="dv-btn-primary w-full py-2.5 text-sm disabled:opacity-60"
           >
             {submitting
               ? 'Procesando...'

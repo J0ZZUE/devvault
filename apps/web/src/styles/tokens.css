@@ -2,59 +2,222 @@
 
 :root,
 [data-theme="dark"] {
-  --dv-bg: #0b0d12;
-  --dv-surface: rgba(18, 22, 32, 0.82);
-  --dv-surface-solid: #121620;
-  --dv-surface-elevated: #181d2a;
-  --dv-border: rgba(255, 255, 255, 0.08);
-  --dv-text: #f3f5f8;
-  --dv-text-muted: #98a2b3;
-  --dv-accent: #3b82f6;
-  --dv-accent-secondary: #6366f1;
-  --dv-success: #22c55e;
-  --dv-warning: #f59e0b;
-  --dv-critical: #ef4444;
-  --dv-glass-blur: 16px;
+  --dv-bg: #0f1118;
+  --dv-bg-ambient:
+    radial-gradient(920px 520px at 8% -6%, rgba(37, 99, 235, 0.14), transparent 62%),
+    radial-gradient(760px 440px at 94% 0%, rgba(78, 78, 201, 0.12), transparent 60%);
+
+  --dv-surface-lowest: #0c0e16;
+  --dv-surface-low: #151822;
+  --dv-surface: #1b1e29;
+  --dv-surface-solid: #191b23;
+  --dv-surface-elevated: #242836;
+  --dv-surface-high: #282a32;
+  --dv-surface-highest: #32343d;
+
+  --dv-glass-bg: rgba(21, 24, 34, 0.78);
+  --dv-border: rgba(195, 198, 215, 0.12);
+  --dv-border-strong: rgba(195, 198, 215, 0.24);
+  --dv-specular: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --dv-text: #e6e8f2;
+  --dv-text-muted: #a7adc2;
+
+  --dv-primary: #b4c5ff;
+  --dv-primary-container: #2563eb;
+  --dv-on-primary: #002a78;
+  --dv-on-primary-container: #eeefff;
+  --dv-accent: #2563eb;
+  --dv-accent-secondary: #3835b2;
+  --dv-secondary: #c1c1ff;
+  --dv-tertiary: #ffb596;
+
+  --dv-success: #86efac;
+  --dv-success-container: rgba(20, 83, 45, 0.72);
+  --dv-on-success-container: #dcfce7;
+
+  --dv-warning: #fcd34d;
+  --dv-warning-container: rgba(120, 53, 15, 0.72);
+  --dv-on-warning-container: #fef3c7;
+
+  --dv-critical: #ffb4ab;
+  --dv-critical-container: rgba(147, 0, 10, 0.72);
+  --dv-on-critical-container: #ffdad6;
+
+  --dv-info: #93c5fd;
+  --dv-info-container: rgba(30, 58, 138, 0.72);
+  --dv-on-info-container: #dbeafe;
+
+  --dv-glass-blur: 18px;
 }
 
 [data-theme="light"] {
-  --dv-bg: #f8f9fb;
-  --dv-surface: rgba(255, 255, 255, 0.84);
+  --dv-bg: #faf8ff;
+  --dv-bg-ambient:
+    radial-gradient(920px 520px at 8% -6%, rgba(0, 74, 198, 0.07), transparent 62%),
+    radial-gradient(760px 440px at 94% 0%, rgba(78, 78, 201, 0.06), transparent 60%);
+
+  --dv-surface-lowest: #ffffff;
+  --dv-surface-low: #f3f3fe;
+  --dv-surface: #ededf9;
   --dv-surface-solid: #ffffff;
-  --dv-surface-elevated: #f1f4f9;
-  --dv-border: rgba(15, 23, 42, 0.09);
-  --dv-text: #0f172a;
-  --dv-text-muted: #475569;
-  --dv-accent: #2563eb;
-  --dv-accent-secondary: #4f46e5;
-  --dv-success: #16a34a;
-  --dv-warning: #d97706;
-  --dv-critical: #dc2626;
-  --dv-glass-blur: 16px;
+  --dv-surface-elevated: #e7e7f3;
+  --dv-surface-high: #e1e2ed;
+  --dv-surface-highest: #d9d9e5;
+
+  --dv-glass-bg: rgba(250, 248, 255, 0.82);
+  --dv-border: rgba(25, 27, 35, 0.1);
+  --dv-border-strong: rgba(25, 27, 35, 0.2);
+  --dv-specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  --dv-text: #191b23;
+  --dv-text-muted: #434655;
+
+  --dv-primary: #004ac6;
+  --dv-primary-container: #2563eb;
+  --dv-on-primary: #ffffff;
+  --dv-on-primary-container: #eeefff;
+  --dv-accent: #004ac6;
+  --dv-accent-secondary: #4e4ec9;
+  --dv-secondary: #4e4ec9;
+  --dv-tertiary: #943700;
+
+  --dv-success: #146c2e;
+  --dv-success-container: #d3f8df;
+  --dv-on-success-container: #0b461c;
+
+  --dv-warning: #8a5300;
+  --dv-warning-container: #ffe8c2;
+  --dv-on-warning-container: #5a3500;
+
+  --dv-critical: #ba1a1a;
+  --dv-critical-container: #ffdad6;
+  --dv-on-critical-container: #93000a;
+
+  --dv-info: #00589e;
+  --dv-info-container: #d6e9ff;
+  --dv-on-info-container: #003766;
+
+  --dv-glass-blur: 18px;
+}
+
+:root {
+  --dv-font-display: "Instrument Serif", Georgia, serif;
+  --dv-font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --dv-font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, monospace;
 }
 
 html,
 body,
 #root {
-  height: 100%;
+  min-height: 100%;
   margin: 0;
-  background: var(--dv-bg);
+  background-color: var(--dv-bg);
+  background-image: var(--dv-bg-ambient);
+  background-attachment: fixed;
   color: var(--dv-text);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  font-family: var(--dv-font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
+::selection {
+  background: var(--dv-primary-container);
+  color: var(--dv-on-primary-container);
+}
+
+.dv-font-headline {
+  font-family: var(--dv-font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.dv-font-mono {
+  font-family: var(--dv-font-mono);
+}
+
+.dv-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
 .dv-glass {
-  background: var(--dv-surface);
-  backdrop-filter: blur(var(--dv-glass-blur));
-  -webkit-backdrop-filter: blur(var(--dv-glass-blur));
+  background: var(--dv-surface-low);
   border-color: var(--dv-border);
 }
 
+@supports (backdrop-filter: blur(12px)) {
+  .dv-glass {
+    background: var(--dv-glass-bg);
+    backdrop-filter: blur(var(--dv-glass-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--dv-glass-blur)) saturate(140%);
+  }
+}
+
 .dv-card {
-  background: var(--dv-surface-solid);
+  background: var(--dv-surface-low);
   border: 1px solid var(--dv-border);
   border-radius: 14px;
+  box-shadow: var(--dv-specular);
+}
+
+.dv-card-interactive {
+  background: var(--dv-surface-low);
+  border: 1px solid var(--dv-border);
+  border-radius: 16px;
+  box-shadow: var(--dv-specular);
+  transition:
+    background-color 140ms ease-out,
+    border-color 140ms ease-out,
+    transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dv-card-interactive:hover {
+  background: var(--dv-surface);
+  border-color: var(--dv-border-strong);
+  transform: translateY(-1px);
+}
+
+.dv-input {
+  background: var(--dv-surface-lowest);
+  border: 1px solid var(--dv-border);
+  color: var(--dv-text);
+  border-radius: 10px;
+  transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+.dv-input:focus {
+  outline: none;
+  border-color: var(--dv-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dv-primary-container) 24%, transparent);
+}
+
+.dv-btn-primary {
+  background: var(--dv-primary);
+  color: var(--dv-on-primary);
+  border-radius: 10px;
+  font-weight: 600;
+  transition: opacity 120ms ease-out, transform 120ms ease-out;
+}
+
+.dv-btn-primary:hover {
+  opacity: 0.92;
+}
+
+.dv-btn-primary:active {
+  transform: scale(0.985);
+}
+
+.dv-btn-secondary {
+  background: var(--dv-surface-high);
+  color: var(--dv-text);
+  border: 1px solid var(--dv-border);
+  border-radius: 10px;
+  font-weight: 500;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+
+.dv-btn-secondary:hover {
+  background: var(--dv-surface-highest);
+  border-color: var(--dv-border-strong);
 }
 
 @media (prefers-reduced-motion: reduce) {
