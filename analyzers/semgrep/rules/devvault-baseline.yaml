@@ -1,0 +1,44 @@
+# Reglas SAST propias de DevVault para evaluación con Semgrep CE.
+# Licencia: MIT (independiente de la licencia LGPL-2.1 del motor Semgrep CE
+# y sin incluir reglas bajo Semgrep Rules License).
+rules:
+  - id: devvault-js-eval-usage
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >
+      Uso de eval() detectado. Puede permitir ejecución arbitraria de código
+      si recibe entrada no confiable.
+    metadata:
+      license: MIT
+      source: devvault-owned
+      category: security
+      cwe: "CWE-95"
+    pattern: eval(...)
+
+  - id: devvault-js-child-process-exec
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >
+      Uso de child_process.exec() con entrada dinámica. Prefiera execFile()
+      con argumentos separados para evitar inyección de comandos.
+    metadata:
+      license: MIT
+      source: devvault-owned
+      category: security
+      cwe: "CWE-78"
+    patterns:
+      - pattern: exec($CMD, ...)
+      - pattern-not: exec("...", ...)
+
+  - id: devvault-js-inner-html
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >
+      Asignación directa a innerHTML detectada. Verifique sanitización para
+      prevenir Cross-Site Scripting (XSS).
+    metadata:
+      license: MIT
+      source: devvault-owned
+      category: security
+      cwe: "CWE-79"
+    pattern: $EL.innerHTML = $VAL

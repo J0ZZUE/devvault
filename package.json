@@ -1,0 +1,15 @@
+{
+  "name": "devvault-validation-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Piloto de validación técnica previo al desarrollo de DevVault v1.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test:pilot": "node --test pilot/scan-runner/test/*.test.mjs",
+    "pilot:run": "node pilot/scan-runner/run-pilot.mjs",
+    "pilot:corpus:git": "node scripts/init-corpus-artifacts.mjs"
+  }
+}
