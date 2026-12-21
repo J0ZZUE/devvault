@@ -2,8 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { AppShell, type NavItemId } from './components/AppShell';
 import { apiRequest, type AuthUser, type MeResponse, type WorkspaceSummary } from './lib/api';
 import { AuthPage } from './pages/AuthPage';
+import { DependenciesPage } from './pages/DependenciesPage';
 import { IntegrationsPage } from './pages/IntegrationsPage';
 import { type HealthPayload, OverviewPage } from './pages/OverviewPage';
+import { ReportsPage } from './pages/ReportsPage';
 import { RepositoriesPage } from './pages/RepositoriesPage';
 import { SecurityPage } from './pages/SecurityPage';
 import { SettingsPage } from './pages/SettingsPage';
@@ -111,11 +113,21 @@ export function App() {
       connectionOk={connectionOk}
     >
       {activeNav === 'overview' ? (
-        <OverviewPage loading={loading} error={error} health={health} onRetry={() => void fetchHealth()} />
+        <OverviewPage
+          workspace={activeWorkspace}
+          loading={loading}
+          error={error}
+          health={health}
+          onRetry={() => void fetchHealth()}
+        />
       ) : activeNav === 'repositories' && activeWorkspace ? (
         <RepositoriesPage workspace={activeWorkspace} />
       ) : activeNav === 'security' && activeWorkspace ? (
         <SecurityPage workspace={activeWorkspace} />
+      ) : activeNav === 'dependencies' && activeWorkspace ? (
+        <DependenciesPage workspace={activeWorkspace} />
+      ) : activeNav === 'reports' && activeWorkspace ? (
+        <ReportsPage workspace={activeWorkspace} />
       ) : activeNav === 'integrations' && activeWorkspace ? (
         <IntegrationsPage workspace={activeWorkspace} />
       ) : activeNav === 'settings' && activeWorkspace ? (

@@ -1,4 +1,13 @@
 import { AlertCircle, CheckCircle2, Database, RefreshCw, Server, Zap } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { apiRequest, type WorkspaceSummary } from '../lib/api';
+
+interface WorkspaceOverview {
+  repositoriesCount: number;
+  analysisRunsCount: number;
+  totalDependencies: number;
+  openFindingsBySeverity: Record<string, number>;
+}
 
 export interface ServiceHealth {
   status: 'up' | 'down';
@@ -17,6 +26,7 @@ export interface HealthPayload {
 }
 
 interface OverviewPageProps {
+  workspace: WorkspaceSummary | null;
   loading: boolean;
   error: string | null;
   health: HealthPayload | null;
@@ -72,7 +82,19 @@ function StatusCard({
   );
 }
 
-export function OverviewPage({ loading, error, health, onRetry }: OverviewPageProps) {
+export function OverviewPage({ workspace, loading, error, health, onRetry }: OverviewPageProps) {
+  const [overview, setOverview] = useState<WorkspaceOverview | null>(null);
+
+  useEffect(() => {
+    if (!workspace) {
+      setOverview(null);
+      return;
+    }
+    void apiRequest<WorkspaceOverview>(`/workspaces/${workspace.id}/overview`)
+      .then(setOverview)
+      .catch(() => setOverview(null));
+  }, [workspace]);
+
   return (
     <div className="space-y-6">
       <section className="dv-card p-6">
@@ -144,6 +166,32 @@ export function OverviewPage({ loading, error, health, onRetry }: OverviewPagePr
           }
         />
       </section>
+
+      {workspace && overview && (
+        <section className="dv-card p-6">
+          <h3 className="text-base font-semibold">Resumen de {workspace.name}</h3>
+          <div className="mt-4 grid gap-4 sm:grid-cols-4">
+            <div className="rounded-lg border p-3" style={{ borderColor: 'var(--dv-border)' }}>
+              <div className="text-xs" style={{ color: 'var(--dv-text-muted)' }}>Repositorios</div>
+              <div className="mt-1 text-xl font-semibold">{overview.repositoriesCount}</div>
+            </div>
+            <div className="rounded-lg border p-3" style={{ borderColor: 'var(--dv-border)' }}>
+              <div className="text-xs" style={{ color: 'var(--dv-text-muted)' }}>Análisis</div>
+              <div className="mt-1 text-xl font-semibold">{overview.analysisRunsCount}</div>
+            </div>
+            <div className="rounded-lg border p-3" style={{ borderColor: 'var(--dv-border)' }}>
+              <div className="text-xs" style={{ color: 'var(--dv-text-muted)' }}>Componentes SBOM</div>
+              <div className="mt-1 text-xl font-semibold">{overview.totalDependencies}</div>
+            </div>
+            <div className="rounded-lg border p-3" style={{ borderColor: 'var(--dv-border)' }}>
+              <div className="text-xs" style={{ color: 'var(--dv-text-muted)' }}>Hallazgos abiertos</div>
+              <div className="mt-1 text-xl font-semibold">
+                {Object.values(overview.openFindingsBySeverity).reduce((a, b) => a + b, 0)}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
