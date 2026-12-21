@@ -1,10 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AppShell, type NavItemId } from './components/AppShell';
+import { apiRequest, type AuthUser, type MeResponse, type WorkspaceSummary } from './lib/api';
+import { AuthPage } from './pages/AuthPage';
 import { type HealthPayload, OverviewPage } from './pages/OverviewPage';
+import { SettingsPage } from './pages/SettingsPage';
 
 export function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [activeNav, setActiveNav] = useState<NavItemId>('overview');
+  const [authLoading, setAuthLoading] = useState(true);
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [workspaces, setWorkspaces] = useState<WorkspaceSummary[]>([]);
+  const [activeWorkspaceId, setActiveWorkspaceId] = useState<string | null>(null);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [health, setHealth] = useState<HealthPayload | null>(null);
@@ -13,15 +21,31 @@ export function App() {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
+  const loadSession = useCallback(async () => {
+    setAuthLoading(true);
+    try {
+      const me = await apiRequest<MeResponse>('/users/me');
+      setUser(me.user);
+      const list = me.memberships.map((m) => ({
+        ...m.workspace,
+        role: m.role,
+      }));
+      setWorkspaces(list);
+      setActiveWorkspaceId((prev) => prev ?? list[0]?.id ?? null);
+    } catch {
+      setUser(null);
+      setWorkspaces([]);
+      setActiveWorkspaceId(null);
+    } finally {
+      setAuthLoading(false);
+    }
+  }, []);
+
   const fetchHealth = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/v1/health');
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
-      }
-      const data = (await res.json()) as HealthPayload;
+      const data = await apiRequest<HealthPayload>('/health');
       setHealth(data);
     } catch (err) {
       setHealth(null);
@@ -32,9 +56,36 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    void loadSession();
     void fetchHealth();
-  }, [fetchHealth]);
+  }, [loadSession, fetchHealth]);
 
+  async function handleLogout() {
+    try {
+      await apiRequest('/auth/logout', { method: 'POST' });
+    } finally {
+      setUser(null);
+      setWorkspaces([]);
+      setActiveWorkspaceId(null);
+    }
+  }
+
+  if (authLoading) {
+    return (
+      <div
+        className="flex min-h-screen items-center justify-center text-sm"
+        style={{ background: 'var(--dv-bg)', color: 'var(--dv-text-muted)' }}
+      >
+        Verificando sesión...
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <AuthPage onAuthenticated={() => void loadSession()} />;
+  }
+
+  const activeWorkspace = workspaces.find((w) => w.id === activeWorkspaceId) ?? workspaces[0] ?? null;
   const connectionOk = loading ? null : health?.status === 'ok';
   const connectionLabel = loading
     ? 'Verificando...'
@@ -44,6 +95,11 @@ export function App() {
 
   return (
     <AppShell
+      user={user}
+      workspaces={workspaces}
+      activeWorkspace={activeWorkspace}
+      onSelectWorkspace={setActiveWorkspaceId}
+      onLogout={() => void handleLogout()}
       activeNav={activeNav}
       onSelectNav={setActiveNav}
       theme={theme}
@@ -53,6 +109,14 @@ export function App() {
     >
       {activeNav === 'overview' ? (
         <OverviewPage loading={loading} error={error} health={health} onRetry={() => void fetchHealth()} />
+      ) : activeNav === 'settings' && activeWorkspace ? (
+        <SettingsPage
+          workspace={activeWorkspace}
+          onWorkspaceCreated={(ws) => {
+            setWorkspaces((prev) => [...prev, ws]);
+            setActiveWorkspaceId(ws.id);
+          }}
+        />
       ) : (
         <div className="dv-card p-6">
           <h2 className="text-base font-semibold capitalize">{activeNav}</h2>

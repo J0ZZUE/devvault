@@ -7,12 +7,14 @@ import {
   FileText,
   FolderGit2,
   LayoutDashboard,
+  LogOut,
   Moon,
   Plug,
   Settings,
   ShieldCheck,
   Sun,
 } from 'lucide-react';
+import type { AuthUser, WorkspaceSummary } from '../lib/api';
 
 export type NavItemId =
   | 'overview'
@@ -40,6 +42,11 @@ const NAV_ITEMS: { id: NavItemId; label: string; icon: React.ComponentType<{ siz
 ];
 
 interface AppShellProps {
+  user: AuthUser;
+  workspaces: WorkspaceSummary[];
+  activeWorkspace: WorkspaceSummary | null;
+  onSelectWorkspace: (id: string) => void;
+  onLogout: () => void;
   activeNav: NavItemId;
   onSelectNav: (id: NavItemId) => void;
   theme: 'dark' | 'light';
@@ -50,6 +57,11 @@ interface AppShellProps {
 }
 
 export function AppShell({
+  user,
+  workspaces,
+  activeWorkspace,
+  onSelectWorkspace,
+  onLogout,
   activeNav,
   onSelectNav,
   theme,
@@ -60,7 +72,7 @@ export function AppShell({
 }: AppShellProps) {
   return (
     <div className="flex min-h-screen w-full" style={{ background: 'var(--dv-bg)' }}>
-      <aside className="dv-glass hidden w-60 shrink-0 flex-col border-r md:flex">
+      <aside className="dv-glass hidden w-64 shrink-0 flex-col border-r md:flex">
         <div className="flex h-16 items-center gap-2.5 px-5">
           <div
             className="flex h-8 w-8 items-center justify-center rounded-lg text-sm font-semibold text-white"
@@ -77,6 +89,31 @@ export function AppShell({
             </div>
           </div>
         </div>
+
+        {workspaces.length > 0 && (
+          <div className="px-3 pb-3">
+            <label htmlFor="ws-switcher" className="mb-1 block px-1 text-[11px]" style={{ color: 'var(--dv-text-muted)' }}>
+              Workspace activo
+            </label>
+            <select
+              id="ws-switcher"
+              value={activeWorkspace?.id ?? ''}
+              onChange={(e) => onSelectWorkspace(e.target.value)}
+              className="w-full rounded-lg border px-2.5 py-1.5 text-xs outline-none"
+              style={{
+                borderColor: 'var(--dv-border)',
+                background: 'var(--dv-surface-elevated)',
+                color: 'var(--dv-text)',
+              }}
+            >
+              {workspaces.map((ws) => (
+                <option key={ws.id} value={ws.id}>
+                  {ws.name} ({ws.role})
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
         <nav className="flex-1 space-y-1 px-3 py-2" aria-label="Navegación principal">
           {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
@@ -101,8 +138,19 @@ export function AppShell({
           })}
         </nav>
 
-        <div className="border-t px-4 py-3 text-xs" style={{ borderColor: 'var(--dv-border)', color: 'var(--dv-text-muted)' }}>
-          Fundación · DV-01
+        <div className="border-t px-4 py-3" style={{ borderColor: 'var(--dv-border)' }}>
+          <div className="truncate text-xs font-medium">{user.name}</div>
+          <div className="truncate text-[11px]" style={{ color: 'var(--dv-text-muted)' }}>
+            {user.email}
+          </div>
+          <button
+            type="button"
+            onClick={onLogout}
+            className="mt-2 inline-flex items-center gap-1.5 text-xs"
+            style={{ color: 'var(--dv-text-muted)' }}
+          >
+            <LogOut size={13} /> Cerrar sesión
+          </button>
         </div>
       </aside>
 
