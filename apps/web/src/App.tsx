@@ -5,6 +5,7 @@ import { AuthPage } from './pages/AuthPage';
 import { IntegrationsPage } from './pages/IntegrationsPage';
 import { type HealthPayload, OverviewPage } from './pages/OverviewPage';
 import { RepositoriesPage } from './pages/RepositoriesPage';
+import { SecurityPage } from './pages/SecurityPage';
 import { SettingsPage } from './pages/SettingsPage';
 
 export function App() {
@@ -113,6 +114,8 @@ export function App() {
         <OverviewPage loading={loading} error={error} health={health} onRetry={() => void fetchHealth()} />
       ) : activeNav === 'repositories' && activeWorkspace ? (
         <RepositoriesPage workspace={activeWorkspace} />
+      ) : activeNav === 'security' && activeWorkspace ? (
+        <SecurityPage workspace={activeWorkspace} />
       ) : activeNav === 'integrations' && activeWorkspace ? (
         <IntegrationsPage workspace={activeWorkspace} />
       ) : activeNav === 'settings' && activeWorkspace ? (

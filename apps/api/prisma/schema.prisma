@@ -35,6 +35,41 @@ enum SyncJobStatus {
   CANCELLED
 }
 
+enum AnalysisRunStatus {
+  QUEUED
+  PREPARING
+  RUNNING
+  PARTIAL
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum AnalysisModuleStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+  SKIPPED
+}
+
+enum FindingSeverity {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+  INFO
+}
+
+enum FindingStatus {
+  OPEN
+  CONFIRMED
+  IN_REVIEW
+  ACCEPTED
+  MITIGATED
+  FALSE_POSITIVE
+}
+
 model User {
   id              String            @id @default(cuid())
   email           String            @unique
@@ -137,6 +172,9 @@ model Repository {
   installation   GitProviderInstallation? @relation(fields: [installationId], references: [id], onDelete: SetNull)
   branches       RepositoryBranch[]
   syncJobs       SyncJob[]
+  analysisRuns   AnalysisRun[]
+  findings       Finding[]
+  sbomArtifacts  SbomArtifact[]
 
   @@unique([workspaceId, provider, externalId])
   @@index([workspaceId])
@@ -176,4 +214,80 @@ model WebhookDelivery {
   signatureValid Boolean     @default(true)
   processedAt    DateTime    @default(now())
   payloadSummary Json        @default("{}")
+}
+
+model AnalysisRun {
+  id                String              @id @default(cuid())
+  repositoryId      String
+  requestedByUserId String?
+  profile           String              @default("standard")
+  branch            String              @default("main")
+  fixtureId         String?
+  status            AnalysisRunStatus   @default(QUEUED)
+  requestedModules  Json                @default("[]")
+  startedAt         DateTime?
+  finishedAt        DateTime?
+  errorMessage      String?
+  createdAt         DateTime            @default(now())
+  repository        Repository          @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  moduleRuns        AnalysisModuleRun[]
+  findings          Finding[]
+  sbomArtifacts     SbomArtifact[]
+
+  @@index([repositoryId, createdAt])
+}
+
+model AnalysisModuleRun {
+  id              String               @id @default(cuid())
+  analysisRunId   String
+  analyzerId      String
+  analyzerVersion String
+  status          AnalysisModuleStatus @default(QUEUED)
+  durationMs      Int?
+  findingsCount   Int                  @default(0)
+  errorMessage    String?
+  createdAt       DateTime             @default(now())
+  analysisRun     AnalysisRun          @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
+
+  @@index([analysisRunId])
+}
+
+model Finding {
+  id            String          @id @default(cuid())
+  repositoryId  String
+  analysisRunId String
+  category      String
+  severity      FindingSeverity
+  status        FindingStatus   @default(OPEN)
+  title         String
+  message       String
+  sourceTool    String
+  sourceVersion String
+  externalId    String?
+  filePath      String?
+  lineNumber    Int?
+  evidence      Json            @default("{}")
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  repository    Repository      @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  analysisRun   AnalysisRun     @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
+
+  @@index([repositoryId, severity, status])
+  @@index([analysisRunId])
+}
+
+model SbomArtifact {
+  id             String      @id @default(cuid())
+  repositoryId   String
+  analysisRunId  String
+  format         String
+  sourceTool     String
+  sourceVersion  String
+  componentCount Int
+  components     Json        @default("[]")
+  createdAt      DateTime    @default(now())
+  repository     Repository  @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  analysisRun    AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
+
+  @@index([repositoryId, createdAt])
 }

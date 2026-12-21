@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { AnalysesModule } from './analyses/analyses.module.js';
 import { AuditModule } from './audit/audit.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { HealthModule } from './health/health.module.js';
@@ -18,6 +19,7 @@ import { WorkspacesModule } from './workspaces/workspaces.module.js';
     WorkspacesModule,
     IntegrationsModule,
     RepositoriesModule,
+    AnalysesModule,
     HealthModule,
   ],
   controllers: [OpenApiController],
