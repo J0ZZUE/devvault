@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 270" width="1280" height="270" role="img" aria-label="Mapa de los 4 analizadores fijados por digest de DevVault">
+  <rect width="1280" height="270" rx="22" fill="#0f1118" stroke="#94a3b8" stroke-opacity="0.16" stroke-width="1.2" />
+  <text x="40" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" letter-spacing="1.8" fill="#60a5fa">ECOSISTEMA DE ANALIZADORES · IMÁGENES FIJADAS POR SHA-256</text>
+  <text x="1240" y="42" text-anchor="end" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" fill="#34d399">air-gapped · --read-only · no-new-privileges</text>
+
+  <!-- 1 Syft -->
+  <g transform="translate(40, 66)">
+    <rect width="282" height="168" rx="16" fill="#161925" stroke="#3b82f6" stroke-opacity="0.38" />
+    <text x="22" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Syft</text>
+    <rect x="200" y="16" width="60" height="22" rx="11" fill="#3b82f6" fill-opacity="0.18" />
+    <text x="230" y="31" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" fill="#60a5fa">v1.18.1</text>
+    <text x="22" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#94a3b8">Generación de SBOM SPDX</text>
+    <text x="22" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#94a3b8">y catálogo de dependencias.</text>
+    <text x="22" y="118" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#64748b">Licencia: Apache-2.0</text>
+    <text x="22" y="140" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" fill="#60a5fa">sha256:b8c170b8...f6e</text>
+  </g>
+  <!-- 2 Semgrep CE -->
+  <g transform="translate(346, 66)">
+    <rect width="282" height="168" rx="16" fill="#161925" stroke="#7c3aed" stroke-opacity="0.38" />
+    <text x="22" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Semgrep CE</text>
+    <rect x="196" y="16" width="64" height="22" rx="11" fill="#7c3aed" fill-opacity="0.18" />
+    <text x="228" y="31" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" fill="#a78bfa">1.100.0</text>
+    <text x="22" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#94a3b8">Análisis estático SAST con</text>
+    <text x="22" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#94a3b8">reglas propias DevVault.</text>
+    <text x="22" y="118" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#64748b">Motor: LGPL-2.1 (sin Pro rules)</text>
+    <text x="22" y="140" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" fill="#a78bfa">sha256:7acf76ea...c25</text>
+  </g>
+  <!-- 3 Betterleaks -->
+  <g transform="translate(652, 66)">
+    <rect width="282" height="168" rx="16" fill="#161925" stroke="#f59e0b" stroke-opacity="0.38" />
+    <text x="22" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Betterleaks</text>
+    <rect x="200" y="16" width="60" height="22" rx="11" fill="#f59e0b" fill-opacity="0.18" />
+    <text x="230" y="31" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" fill="#fbbf24">v2.0.3</text>
+    <text x="22" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#94a3b8">Detección de secretos con</text>
+    <text x="22" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#94a3b8">redacción obligatoria offline.</text>
+    <text x="22" y="118" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#64748b">Licencia: MIT (--redact JSONL)</text>
+    <text x="22" y="140" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" fill="#fbbf24">sha256:71cbc4c4...cf3</text>
+  </g>
+  <!-- 4 OSV-Scanner -->
+  <g transform="translate(958, 66)">
+    <rect width="282" height="168" rx="16" fill="#161925" stroke="#10b981" stroke-opacity="0.38" />
+    <text x="22" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#f8fafc">OSV-Scanner</text>
+    <rect x="200" y="16" width="60" height="22" rx="11" fill="#10b981" fill-opacity="0.18" />
+    <text x="230" y="31" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" fill="#34d399">v2.0.0</text>
+    <text x="22" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#94a3b8">Vulnerabilidades CVE/GHSA</text>
+    <text x="22" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#94a3b8">con base offline dedicada.</text>
+    <text x="22" y="118" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#64748b">Licencia: Apache-2.0 (2048 MB)</text>
+    <text x="22" y="140" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" fill="#34d399">sha256:ceea4d7c...61f</text>
+  </g>
+</svg>

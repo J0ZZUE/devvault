@@ -1,119 +1,327 @@
+<a id="top"></a>
 <div align="center">
-  <img src="docs/assets/devvault-cover.jpg" alt="DevVault — Repository Intelligence Platform" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/banner-light.svg" />
+    <img alt="DevVault — Repository Intelligence, SBOM & Security Analysis Platform" src="docs/banner-dark.svg" width="100%" />
+  </picture>
 
-  <h1>DevVault</h1>
-  <p><strong>Plataforma de inteligencia, análisis SBOM y seguridad de repositorios de software</strong></p>
+  <br />
+
+  <p>
+    <strong>Español</strong> · <a href="README.en.md">English</a>
+  </p>
 
   <p>
     <img src="https://img.shields.io/badge/NestJS-12-E0234E?style=flat-square&logo=nestjs&logoColor=white" alt="NestJS 12" />
-    <img src="https://img.shields.io/badge/React-19.3-61DAFB?style=flat-square&logo=react&logoColor=0F1118" alt="React 19.3" />
-    <img src="https://img.shields.io/badge/Prisma-7-2D3748?style=flat-square&logo=prisma&logoColor=white" alt="Prisma 7" />
-    <img src="https://img.shields.io/badge/PostgreSQL-18-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 18" />
-    <img src="https://img.shields.io/badge/BullMQ-Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="BullMQ + Redis" />
-    <img src="https://img.shields.io/badge/Docker-Isolated_Workers-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Isolated Workers" />
-    <img src="https://img.shields.io/badge/License-MIT-B4C5FF?style=flat-square" alt="MIT License" />
+    <img src="https://img.shields.io/badge/React-19.3-2563EB?style=flat-square&logo=react&logoColor=white" alt="React 19.3" />
+    <img src="https://img.shields.io/badge/Prisma-7.10-2D3748?style=flat-square&logo=prisma&logoColor=white" alt="Prisma 7.10" />
+    <img src="https://img.shields.io/badge/PostgreSQL-18-336791?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 18" />
+    <img src="https://img.shields.io/badge/Docker-Air--Gapped-0EA5E9?style=flat-square&logo=docker&logoColor=white" alt="Docker Air-Gapped" />
+    <img src="https://img.shields.io/badge/Unit%20%26%20Pilot-29%2F29%20passing-10B981?style=flat-square" alt="29/29 tests passing" />
+    <img src="https://img.shields.io/badge/E2E-5%2F5%20suites-7C3AED?style=flat-square" alt="5/5 E2E suites" />
+    <img src="https://img.shields.io/badge/License-MIT-3B82F6?style=flat-square" alt="MIT License" />
   </p>
 
   <p>
-    <a href="README.en.md">English</a> ·
-    <a href="docs/validation/public-repos-benchmark.md">Benchmark real</a> ·
-    <a href="docs/validation/pilot-evidence-report.md">Evidencia de aislamiento</a> ·
-    <a href="docs/guides/github-app-setup.md">Guía GitHub App</a> ·
-    <a href="SECURITY.md">Seguridad</a>
+    <a href="#propósito-y-visión"><strong>Propósito</strong></a> ·
+    <a href="#casos-de-uso"><strong>Casos de uso</strong></a> ·
+    <a href="#comparativa"><strong>Ventajas</strong></a> ·
+    <a href="#recorrido-visual"><strong>Recorrido</strong></a> ·
+    <a href="#evidencia-real-de-pruebas"><strong>Evidencia real</strong></a> ·
+    <a href="#analizadores-y-capacidades"><strong>Analizadores</strong></a> ·
+    <a href="#arquitectura"><strong>Arquitectura</strong></a> ·
+    <a href="#desarrollo-local"><strong>Desarrollo</strong></a>
+  </p>
+
+  <p align="center">
+    <sub>
+      <strong>DevVault</strong> conecta repositorios de GitHub y ejecuta análisis de seguridad, inventario <strong>SBOM SPDX</strong>, detección de secretos redactados, <strong>SAST</strong> y vulnerabilidades en contenedores Docker aislados <em>air-gapped</em> — <strong>con evidencia verificable, comparador histórico y asistente IA opt-in.</strong>
+    </sub>
   </p>
 </div>
 
----
-
-## Qué es DevVault
-
-**DevVault** conecta repositorios de código (públicos de inmediato y privados mediante GitHub App de solo lectura) y los analiza en **contenedores Docker efímeros y aislados** (`--read-only`, `--network=none`, `--cap-drop=ALL`, usuario no root `65532:65532`).
-
-En lugar de mostrar métricas aisladas o resultados inventados, centraliza **inventario SBOM (SPDX)**, **hallazgos SAST**, **detección de secretos con redacción obligatoria**, **comparativas históricas entre ejecuciones**, **reportes JSON/CSV** y un **asistente IA opt-in** que responde únicamente con hechos verificables de PostgreSQL.
-
-## Vista previa de la interfaz (*Editorial Vault*)
-
 <p align="center">
-  <img src="docs/assets/screen-overview-light.png" alt="DevVault Overview — Modo Claro con datos reales" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/overview-light.png" />
+    <img alt="Panel de control de DevVault — Editorial Vault" src="docs/screenshots/overview-dark.png" width="100%" />
+  </picture>
 </p>
 
-*Identidad visual propia (`Instrument Serif` + `Instrument Sans` + `Source Code Pro`), temas oscuro y claro completos, Liquid Glass selectivo en navegación y datos 100% reales de la API.*
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/bento-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/bento-light.svg" />
+    <img alt="Pilares clave de DevVault" src="docs/bento-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<br />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/divider-light.svg" />
+  <img alt="" src="docs/divider-dark.svg" width="100%" />
+</picture>
+
+## Propósito y visión
+
+Evaluar la salud real de un repositorio suele exigir saltar entre GitHub, escáneres de CLI, hojas de cálculo y alertas sueltas que no se hablan entre sí. **DevVault** nació para unificar ese ciclo en una plataforma **verificable, auditable y segura por diseño**, basada en cuatro principios:
+
+1. **Aislamiento real del código analizado:** cada escaneo corre en contenedores Docker efímeros con `--network=none`, sistema de archivos en solo lectura (`--read-only`), límites de CPU/RAM y cero acceso a la base de datos o credenciales.
+2. **Trazabilidad y reproducibilidad:** los cuatro analizadores están fijados por digest **SHA-256**; un análisis fallido nunca sobrescribe ni borra el último resultado válido.
+3. **Integración GitHub de mínimo privilegio:** utiliza una GitHub App de **solo lectura**, webhooks con validación HMAC-SHA256 sobre `rawBody` y deduplicación por `X-GitHub-Delivery`.
+4. **Estética Editorial Vault:** identidad visual propia inspirada en la sobriedad editorial (`Instrument Serif` + `Instrument Sans` + `Source Code Pro`), modo oscuro/claro completos y Liquid Glass selectivo.
+
+> [!TIP]
+> **Seguridad Zero-Trust por arquitectura:** DevVault nunca ejecuta scripts de instalación, hooks ni `builds` del repositorio analizado. Los archivos se tratan estrictamente como datos, y el asistente IA permanece **desactivado por defecto** hasta que un `OWNER`/`ADMIN` lo habilita explícitamente.
+
+---
+
+## Casos de uso
+
+<table>
+  <tr>
+    <td width="50%">
+      <strong>Desarrollador individual y portafolio</strong><br />
+      <sub>Conecta repositorios públicos o privados, genera inventarios SBOM SPDX y demuestra buenas prácticas de seguridad e ingeniería con evidencia real.</sub>
+    </td>
+    <td width="50%">
+      <strong>Tech Lead y arquitectura</strong><br />
+      <sub>Supervisa dependencias multi-ecosistema (Node, Python, Go), compara ejecuciones históricas y prioriza deuda técnica antes de cada release.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <strong>Equipos de seguridad (AppSec)</strong><br />
+      <sub>Centraliza hallazgos de SAST, OSV y secretos redactados con estados de triage (<code>abierto</code>, <code>confirmado</code>, <code>en revisión</code>, <code>aceptado</code>, <code>mitigado</code>, <code>falso positivo</code>).</sub>
+    </td>
+    <td width="50%">
+      <strong>Organizaciones y auditoría</strong><br />
+      <sub>Control de acceso basado en roles (RBAC) en backend, registro <code>AuditEvent</code> y exportaciones JSON/CSV protegidas contra inyección de fórmulas.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Comparativa
+
+| Capacidad | **DevVault** | Escáneres CLI aislados / dashboards genéricos |
+| :--- | :---: | :---: |
+| **Aislamiento `air-gapped` del código analizado** | ✓ `--network=none` + `--read-only` + límites RAM/CPU | ✗ Suelen correr en el mismo entorno del host |
+| **Analizadores fijados por SHA-256** | ✓ 4 imágenes fijadas por digest | ~ Versiones flotantes (`latest`) |
+| **Protección de extracción de tarballs** | ✓ Extractor POSIX propio (`ISO-05..08`) | ~ Depende de utilidades del sistema |
+| **Redacción obligatoria de secretos** | ✓ Betterleaks v2 `--redact` JSONL offline | ~ Riesgo de exponer secretos en logs |
+| **Comparador histórico entre ejecuciones** | ✓ Diff real de hallazgos y SBOM | ✗ Salidas efímeras sin historial |
+| **Asistente IA con guardas y opt-in** | ✓ Desactivado por defecto + anti-injection | ✗ Envío implícito de código a terceros |
+| **Reportes JSON/CSV seguros** | ✓ Mitigación de formula injection | ~ Exportación cruda sin sanitizar |
+
+---
+
+## Recorrido visual
+
+Capturas reales ejecutadas en **Dark Mode (`1440x900`)** sobre el workspace `showcase@devvault.local` poblado con **4 repositorios públicos reales de GitHub** (`expressjs/express`, `pallets/flask`, `gin-gonic/gin`, `colinhacks/zod`), `106` componentes SBOM y `10` hallazgos redactados:
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/repositories-dark.png" alt="Catálogo de repositorios reales en DevVault" width="100%" />
+      <br />
+      <sub><strong>Repositorios</strong> — Catálogo real de 4 repos públicos de GitHub (Node, Python, Go, TS) con estado de sincronización y disparo de análisis.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/dependencies-dark.png" alt="Dependencias y SBOM SPDX en DevVault" width="100%" />
+      <br />
+      <sub><strong>Dependencias y SBOM</strong> — Inventario real de <code>106</code> componentes en formato <code>spdx-json · Syft</code> a través de 3 ecosistemas.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/security-dark.png" alt="Security Center con hallazgos redactados" width="100%" />
+      <br />
+      <sub><strong>Security Center</strong> — Triage de hallazgos redactados con severidad, regla, archivo, estado y trazabilidad RBAC.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/overview-light.png" alt="Panel de control en modo claro" width="100%" />
+      <br />
+      <sub><strong>Panel de control (Modo Claro)</strong> — Tema Editorial Vault Alabaster (<code>#FAF8FF</code>) completo, no una inversión automática.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Evidencia real de pruebas
+
+### 1. Benchmark en repositorios públicos reales de GitHub
+
+Ejecutado mediante [`scripts/benchmark-public-repos.mjs`](scripts/benchmark-public-repos.mjs) — reporte completo en [`docs/validation/public-repos-benchmark.md`](docs/validation/public-repos-benchmark.md):
+
+| Repositorio | Rama | Ecosistema | Estado | Duración | Componentes SBOM | Hallazgos |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `expressjs/express` | `master` | Node.js | `COMPLETED` | `68.8s` | `20` | `1` |
+| `pallets/flask` | `main` | Python | `COMPLETED` | `12.1s` | `39` | `6` |
+| `gin-gonic/gin` | `master` | Go | `COMPLETED` | `8.1s` | `47` | `3` |
+| `colinhacks/zod` | `main` | TypeScript | `FAILED (ISO-06)` | `2.0s` | `0` | `0` |
+
+> [!IMPORTANT]
+> **Por qué `colinhacks/zod` falló intencionalmente (`ISO-06`):** el repositorio real contiene un symlink (`.codex/skills`). El **Trusted GitHub Snapshot Fetcher** de DevVault lo detectó y rechazó la extracción antes de montar el snapshot en Docker, demostrando que las protecciones contra symlinks externos funcionan en repositorios reales.
+
+### 2. Controles de aislamiento y suites automatizadas
+
+| Suite / Control | Resultado | Evidencia verificada |
+| :--- | :---: | :--- |
+| `npm run typecheck` | `PASÓ` | TypeScript estricto sin errores en monorepo |
+| `npm run build` | `PASÓ` | Build de producción API (`apps/api`) y Web (`apps/web`) |
+| `npm run test` (Pilot + API Unit) | `PASÓ` | **29/29 pruebas** (`13` piloto + `16` API unit) |
+| E2E en vivo (`auth-rbac`, `integrations-repos`, `analysis-engine`, `reports-and-compare`, `ai-assistant`) | `PASÓ` | **5/5 suites** sobre PostgreSQL 18 y Redis 7 reales |
+| `ISO-RO` / `ISO-04` (Solo lectura / Sin red) | `PASÓ` | Docker Engine `29.10.1` bloquea escritura y tráfico saliente |
+| `ISO-05..08` (Path traversal / symlinks / límites tar) | `PASÓ` | Validado con fixture y repo real `colinhacks/zod` |
+| `ISO-09` (Límite de memoria) | `PASÓ` | Proceso excesivo detenido por kernel (`exit=137`) |
+| `ISO-10/14` (Timeout y cancelación) | `PASÓ` | Limpieza efectiva de contenedores efímeros |
+
+---
+
+## Analizadores y capacidades
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/analyzers-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/analyzers-light.svg" />
+    <img alt="Mapa de los 4 analizadores fijados por digest de DevVault" src="docs/analyzers-dark.svg" width="100%" />
+  </picture>
+</p>
+
+| Analizador | Versión | Licencia | Política en DevVault | Digest SHA-256 |
+| :--- | :---: | :---: | :--- | :--- |
+| **Syft** | `v1.18.1` | Apache-2.0 | Generación de SBOM `spdx-json` | `b8c170b8...f6e` |
+| **Semgrep CE** | `1.100.0` | LGPL-2.1 (motor) | Reglas propias DevVault (sin reglas Pro) | `7acf76ea...c25` |
+| **Betterleaks** | `v2.0.3` | MIT | `--redact --jsonl` offline, sin validar HTTP | `71cbc4c4...cf3` |
+| **OSV-Scanner** | `v2.0.0` | Apache-2.0 | Base offline dedicada, `2048m` RAM, `--no-ignore` | `ceea4d7c...61f` |
+
+---
 
 ## Arquitectura
 
-```mermaid
-flowchart LR
-  User["Usuario (Web React 19.3 + Vite)"] --> API["API NestJS 12 + RBAC"]
-  API --> PG[("PostgreSQL 18 (Prisma 7)")]
-  API --> Redis[("Redis + BullMQ")]
-  API --> GH["GitHub App (Solo lectura) / Webhooks HMAC"]
-  Redis --> Fetcher["Trusted GitHub Snapshot Fetcher"]
-  Fetcher -->|"Tarball validado (ISO-05..08)"| Runner["Contenedores Docker aislados (--network=none)"]
-  Runner --> Syft["Syft v1.18.1 (SBOM)"]
-  Runner --> Semgrep["Semgrep CE (Reglas MIT)"]
-  Runner --> Betterleaks["Betterleaks v2.0.3 (Secretos)"]
-  Syft --> PG
-  Semgrep --> PG
-  Betterleaks --> PG
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/workflow-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/workflow-light.svg" />
+    <img alt="Flujo de arquitectura de DevVault en 4 etapas" src="docs/workflow-dark.svg" width="100%" />
+  </picture>
+</p>
+
+- **Backend:** NestJS 12, TypeScript estricto, Prisma ORM 7 (`7.10.1`), PostgreSQL 18, Redis 7, BullMQ, OpenAPI `1.0.0-alpha`.
+- **Frontend:** React 19.3, Vite 7, Tailwind CSS 4, identidad visual **Editorial Vault** (`Instrument Serif` + `Instrument Sans` + `Source Code Pro`).
+- **Workers y seguridad:** Docker Engine con imágenes fijadas por SHA-256, extractor POSIX tar puro en Node.js y `AuditEvent` por acción sensible.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/divider-light.svg" />
+  <img alt="" src="docs/divider-dark.svg" width="100%" />
+</picture>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/palette-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/palette-light.svg" />
+    <img alt="Tokens de color Editorial Vault" src="docs/palette-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<details>
+<summary><strong>Endpoints principales y contrato OpenAPI (1.0.0-alpha)</strong></summary>
+
+<br />
+
+| Área | Ejemplos de rutas (`/api/v1`) |
+| :--- | :--- |
+| **Auth y sesiones** | `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me` |
+| **Workspaces y RBAC** | `GET /workspaces`, `POST /workspaces/:id/members`, `GET /workspaces/:id/audit-events` |
+| **GitHub App y repos** | `POST /integrations/github/webhooks`, `GET /workspaces/:id/repositories`, `POST /repositories/public` |
+| **Análisis y triage** | `POST /repositories/:id/analyses`, `GET /analyses/:runId`, `PATCH /findings/:id/triage` |
+| **Reportes y SBOM** | `GET /reports/overview`, `GET /reports/dependencies`, `GET /reports/compare`, `GET /reports/export` |
+| **Asistente IA (opt-in)** | `PATCH /workspaces/:id/ai-settings`, `POST /workspaces/:id/ai/query` |
+
+</details>
+
+<details>
+<summary><strong>Estructura principal del monorepo</strong></summary>
+
+<br />
+
+```text
+devvault/
+├── analyzers/semgrep/rules/      # Reglas propias SAST (devvault-baseline.yaml)
+├── apps/
+│   ├── api/                      # NestJS 12, Prisma 7, BullMQ, ScanRunner, Fetcher
+│   └── web/                      # React 19.3 + Vite 7 + Tailwind CSS 4 (Editorial Vault)
+├── docs/
+│   ├── adr/                      # Decisiones de arquitectura (ADR)
+│   ├── guides/                   # Guía de configuración de GitHub App
+│   ├── screenshots/              # Capturas reales (dark/light)
+│   └── validation/               # Reportes del piloto y benchmark público
+├── pilot/scan-runner/            # Arneses de validación y pruebas de aislamiento
+├── scripts/                      # Benchmark multi-ecosistema real
+└── tests/fixtures/corpus/        # Corpus T-01..T-15
 ```
 
-## Benchmark real con repositorios públicos multi-ecosistema
+</details>
 
-Ejecutado contra GitHub real desde la API y los workers aislados locales (`Docker Engine 29.10.1`):
+---
 
-| Repositorio | Rama | Ecosistema | Analizadores | Estado | Duración | Componentes SBOM | Hallazgos |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `expressjs/express` | `master` | JavaScript / Node.js | `syft`, `semgrep-ce`, `betterleaks` | `COMPLETED` | `68.8 s` | `20` | `1` |
-| `colinhacks/zod` | `main` | TypeScript | `syft`, `betterleaks` | `FAILED` (`ISO-06`) | `2.0 s` | `0` | `0` |
-| `pallets/flask` | `main` | Python | `syft`, `betterleaks` | `COMPLETED` | `12.1 s` | `39` | `6` |
-| `gin-gonic/gin` | `master` | Go | `syft`, `betterleaks` | `COMPLETED` | `8.1 s` | `47` | `3` |
+## Novedades
 
-> **Nota de seguridad real:** `colinhacks/zod` fue bloqueado en `2.0 s` por la política estricta `ISO-06` al detectar un symlink (`.codex/skills`) dentro del tarball, demostrando que la defensa contra escape de directorios opera en vivo.
+### `v1.0.0-alpha`
+- Piloto completo validado en Docker Engine `29.10.1` (`T-01..T-15` + `ISO-RO/04/05..08/09/10/14`).
+- Implementación integral `DV-01` a `DV-10` con NestJS 12, React 19.3, Prisma 7, PostgreSQL 18 y BullMQ.
+- Rediseño **Editorial Vault** completo en modo oscuro y claro.
+- **Trusted GitHub Snapshot Fetcher** para análisis de repositorios públicos y privados reales.
+- Consulta el detalle completo en [CHANGELOG.md](CHANGELOG.md).
 
-## Capacidades principales (`DV-01` a `DV-10`)
+---
 
-- **Identidad y RBAC (`DV-02`):** contraseñas con `scrypt` + `timingSafeEqual`, sesiones `HttpOnly` revocables con hash SHA-256, aislamiento estricto por workspace y auditoría (`AuditEvent`).
-- **GitHub App y Webhooks (`DV-03`):** permisos exclusivamente de solo lectura, verificación `HMAC-SHA256` sobre `rawBody`, deduplicación por `X-GitHub-Delivery` y revocación en tiempo real.
-- **Motor de análisis aislado (`DV-04 / DV-05`):** cola asíncrona BullMQ + Redis, imágenes fijadas por digest `@sha256:...`, **Trusted GitHub Snapshot Fetcher** en Node.js puro (sin shell), bloqueo de path traversal/symlinks/zip-bombs y triage de hallazgos con RBAC.
-- **Dependencias, Comparativa y Reportes (`DV-06 / DV-08`):** explorador SBOM filtrable, diff entre ejecuciones y exportación JSON/CSV protegida contra inyección de fórmulas.
-- **AI Assistant opt-in (`DV-09`):** desactivado por defecto en cada workspace, sanitización contra prompt injection, sin envío de código privado a terceros y citas verificables.
-
-## Arranque local
-
-### Requisitos
-- Node.js `>= 22`
-- Docker Desktop activo (Linux Engine)
+## Desarrollo local
 
 ```bash
-# 1. Instalar dependencias del monorepo
+# 1. Instalar dependencias
 npm install
 
-# 2. Levantar PostgreSQL 18 (5439) y Redis (6380)
-npm run infra:up
+# 2. Levantar PostgreSQL 18 (5439:5432) y Redis 7 (6380:6379)
+docker compose up -d
 
-# 3. Configurar entorno y ejecutar migraciones
-cp .env.example .env
-cp .env.example apps/api/.env
-cd apps/api && npx prisma migrate dev && npx prisma generate && cd ../..
+# 3. Generar cliente Prisma y aplicar migraciones
+npm run prisma:generate --workspace=@devvault/api
+npm run prisma:migrate --workspace=@devvault/api
 
-# 4. Verificar tipos, compilar y correr pruebas unitarias
-npm run typecheck && npm run build && npm run test
+# 4. Compilar y ejecutar verificación
+npm run typecheck
+npm run build
+npm run test
 
 # 5. Iniciar API (3001) y Web (5173)
-npm --workspace @devvault/api run start
-npm --workspace @devvault/web run dev
+npm run dev:api
+npm run dev:web
 ```
 
-| Servicio | URL / Puerto |
-| --- | --- |
-| Web (`apps/web`) | `http://127.0.0.1:5173` |
-| API (`apps/api`) | `http://127.0.0.1:3001/api/v1` |
-| OpenAPI `1.0.0-alpha` | `http://127.0.0.1:3001/api/v1/docs-json` |
-| PostgreSQL 18 | `localhost:5439` |
-| Redis | `localhost:6380` |
+> [!NOTE]
+> Para evitar conflictos con servicios locales habituales, DevVault utiliza **PostgreSQL 18 en `5439`**, **Redis 7 en `6380`**, **API en `3001`** y **Web en `5173`**.
 
-Para conectar **repositorios privados** y webhooks en vivo, sigue [docs/guides/github-app-setup.md](docs/guides/github-app-setup.md).
+---
 
-## Licencia y atribuciones
+## Licencia
 
-Publicado bajo licencia [MIT](LICENSE). Las herramientas externas ejecutadas en contenedores aislados mantienen sus propias licencias (ver [NOTICE](NOTICE)).
+Distribuido bajo licencia **MIT**. Consulta [LICENSE](LICENSE) y [NOTICE](NOTICE) para atribución de herramientas externas.
+
+<br />
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/footer-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/footer-light.svg" />
+    <img alt="DevVault — Diseñado para analizar repositorios reales con evidencia verificable" src="docs/footer-dark.svg" width="100%" />
+  </picture>
+  <br />
+  <a href="#top"><sub>↑ Volver arriba</sub></a>
+</div>

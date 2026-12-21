@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 105" width="1280" height="105" role="img" aria-label="DevVault Footer">
+  <defs>
+    <linearGradient id="ftD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f1118" />
+      <stop offset="100%" stop-color="#161925" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="105" rx="18" fill="url(#ftD)" stroke="#94a3b8" stroke-opacity="0.16" stroke-width="1.2" />
+  <text x="640" y="48" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#f8fafc">DevVault</text>
+  <text x="640" y="75" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#94a3b8">Diseñado para analizar repositorios reales con aislamiento verificable, evidencia reproducible y cero humo.</text>
+</svg>

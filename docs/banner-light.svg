@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="DevVault — Repository Intelligence, SBOM and Security Analysis Platform">
+  <defs>
+    <linearGradient id="bgLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf8ff" />
+      <stop offset="55%" stop-color="#f3f5fc" />
+      <stop offset="100%" stop-color="#eef2ff" />
+    </linearGradient>
+    <radialGradient id="glowCobaltL" cx="76%" cy="20%" r="52%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.16" />
+      <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#faf8ff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowAmethystL" cx="16%" cy="90%" r="48%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#faf8ff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="hexGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <pattern id="gridLight" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#0f172a" fill-opacity="0.06" />
+    </pattern>
+    <filter id="cardShadowL" x="-15%" y="-15%" width="135%" height="145%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1e293b" flood-opacity="0.12" />
+    </filter>
+    <filter id="chipShadowL" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1e293b" flood-opacity="0.10" />
+    </filter>
+  </defs>
+
+  <rect width="1280" height="340" rx="24" fill="url(#bgLight)" />
+  <rect width="1280" height="340" rx="24" fill="url(#gridLight)" />
+  <rect width="1280" height="340" rx="24" fill="url(#glowCobaltL)" />
+  <rect width="1280" height="340" rx="24" fill="url(#glowAmethystL)" />
+  <rect x="0.75" y="0.75" width="1278.5" height="338.5" rx="23.25" fill="none" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- Left Brand Block -->
+  <g transform="translate(72, 74)">
+    <g transform="translate(0, 0)">
+      <polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="url(#hexGradL)" fill-opacity="0.14" stroke="url(#hexGradL)" stroke-width="2" />
+      <polygon points="28,12 42,20 42,36 28,44 14,36 14,20" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
+      <circle cx="28" cy="28" r="5" fill="#10b981" />
+    </g>
+    <text x="68" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" letter-spacing="2.4" fill="#2563eb">EDITORIAL VAULT · V1.0.0-ALPHA</text>
+    <text x="68" y="47" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#475569">Repository Intelligence, SBOM &amp; Security Platform</text>
+
+    <text x="0" y="124" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="700" letter-spacing="-1.5" fill="#0f172a">DevVault</text>
+    <text x="0" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" fill="#334155">Inteligencia verificable de repositorios con workers Docker</text>
+    <text x="0" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" fill="#64748b">air-gapped, SBOM SPDX, SAST y reportes con evidencia real.</text>
+  </g>
+
+  <!-- Right Layered Vault Card Graphic -->
+  <g transform="translate(888, 58)">
+    <rect x="64" y="26" width="232" height="176" rx="16" transform="rotate(6 180 114)" fill="#eef2ff" stroke="#7c3aed" stroke-opacity="0.25" stroke-width="1.2" />
+    <g filter="url(#cardShadowL)">
+      <rect x="14" y="16" width="256" height="186" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+    </g>
+    <circle cx="36" cy="38" r="4" fill="#ef4444" />
+    <circle cx="50" cy="38" r="4" fill="#f59e0b" />
+    <circle cx="64" cy="38" r="4" fill="#10b981" />
+    <text x="82" y="42" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#64748b">scan-runner --network=none</text>
+    <line x1="14" y1="54" x2="270" y2="54" stroke="#e2e8f0" />
+
+    <text x="32" y="79" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" fill="#0f172a">expressjs/express</text>
+    <rect x="196" y="67" width="56" height="16" rx="8" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.45" />
+    <text x="224" y="78.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="9" font-weight="700" fill="#059669">20 SBOM</text>
+
+    <text x="32" y="106" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" fill="#0f172a">pallets/flask</text>
+    <rect x="196" y="94" width="56" height="16" rx="8" fill="#3b82f6" fill-opacity="0.14" stroke="#3b82f6" stroke-opacity="0.45" />
+    <text x="224" y="105.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="9" font-weight="700" fill="#2563eb">39 SBOM</text>
+
+    <text x="32" y="133" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" fill="#0f172a">gin-gonic/gin</text>
+    <rect x="196" y="121" width="56" height="16" rx="8" fill="#7c3aed" fill-opacity="0.14" stroke="#7c3aed" stroke-opacity="0.45" />
+    <text x="224" y="132.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="9" font-weight="700" fill="#6d28d9">47 SBOM</text>
+
+    <text x="32" y="160" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" fill="#dc2626">colinhacks/zod</text>
+    <rect x="196" y="148" width="56" height="16" rx="8" fill="#ef4444" fill-opacity="0.14" stroke="#ef4444" stroke-opacity="0.45" />
+    <text x="224" y="159.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="9" font-weight="700" fill="#dc2626">ISO-06</text>
+
+    <text x="32" y="186" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" fill="#64748b">4 repos · 106 componentes · 10 hallazgos</text>
+
+    <g filter="url(#chipShadowL)" transform="translate(-38, 30)">
+      <rect width="62" height="26" rx="13" fill="#ffffff" stroke="#3b82f6" stroke-opacity="0.55" />
+      <text x="31" y="17" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#2563eb">SBOM</text>
+    </g>
+    <g filter="url(#chipShadowL)" transform="translate(232, -4)">
+      <rect width="62" height="26" rx="13" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.55" />
+      <text x="31" y="17" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#6d28d9">SAST</text>
+    </g>
+    <g filter="url(#chipShadowL)" transform="translate(-26, 178)">
+      <rect width="78" height="26" rx="13" fill="#ffffff" stroke="#10b981" stroke-opacity="0.55" />
+      <text x="39" y="17" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#059669">AIR-GAP</text>
+    </g>
+    <g filter="url(#chipShadowL)" transform="translate(212, 186)">
+      <rect width="84" height="26" rx="13" fill="#ffffff" stroke="#f59e0b" stroke-opacity="0.55" />
+      <text x="42" y="17" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#d97706">SECRETS</text>
+    </g>
+  </g>
+</svg>

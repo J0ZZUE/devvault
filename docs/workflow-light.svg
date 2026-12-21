@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 250" width="1280" height="250" role="img" aria-label="Flujo de arquitectura de DevVault en 4 etapas">
+  <rect width="1280" height="250" rx="22" fill="#faf8ff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="40" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" letter-spacing="1.8" fill="#6d28d9">ARQUITECTURA DE EJECUCIÓN · MONOLITO MODULAR + WORKERS AIR-GAPPED</text>
+
+  <g transform="translate(40, 72)">
+    <rect width="262" height="142" rx="16" fill="#ffffff" stroke="#3b82f6" stroke-opacity="0.4" />
+    <text x="20" y="30" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" fill="#2563eb">ETAPA 01 · INGESTA</text>
+    <text x="20" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">Trusted Fetcher</text>
+    <text x="20" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">GitHub App Read-Only (RS256)</text>
+    <text x="20" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">Tarball POSIX guard ISO-05..08</text>
+    <text x="20" y="124" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#2563eb">HMAC-SHA256 webhooks</text>
+  </g>
+  <path d="M312 143 L340 143" stroke="#2563eb" stroke-width="2" stroke-linecap="round" />
+  <polygon points="340,138 350,143 340,148" fill="#2563eb" />
+
+  <g transform="translate(358, 72)">
+    <rect width="262" height="142" rx="16" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.4" />
+    <text x="20" y="30" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" fill="#6d28d9">ETAPA 02 · ORQUESTACIÓN</text>
+    <text x="20" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">NestJS 12 + BullMQ</text>
+    <text x="20" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">RBAC, AuditEvent y colas</text>
+    <text x="20" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">asíncronas respaldadas en Redis 7</text>
+    <text x="20" y="124" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#6d28d9">OpenAPI 1.0.0-alpha</text>
+  </g>
+  <path d="M630 143 L658 143" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" />
+  <polygon points="658,138 668,143 658,148" fill="#6d28d9" />
+
+  <g transform="translate(676, 72)">
+    <rect width="262" height="142" rx="16" fill="#ffffff" stroke="#f59e0b" stroke-opacity="0.4" />
+    <text x="20" y="30" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" fill="#d97706">ETAPA 03 · AISLAMIENTO</text>
+    <text x="20" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">Docker Air-Gapped</text>
+    <text x="20" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">--network=none · --read-only</text>
+    <text x="20" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">Sin DB, sin Redis, sin credenciales</text>
+    <text x="20" y="124" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#d97706">Syft · Semgrep · Betterleaks · OSV</text>
+  </g>
+  <path d="M948 143 L976 143" stroke="#059669" stroke-width="2" stroke-linecap="round" />
+  <polygon points="976,138 986,143 976,148" fill="#059669" />
+
+  <g transform="translate(994, 72)">
+    <rect width="246" height="142" rx="16" fill="#ffffff" stroke="#10b981" stroke-opacity="0.4" />
+    <text x="20" y="30" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" fill="#059669">ETAPA 04 · EVIDENCIA</text>
+    <text x="20" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">PostgreSQL 18 + UI</text>
+    <text x="20" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">Prisma 7, hallazgos redactados</text>
+    <text x="20" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">Reportes JSON/CSV e IA opt-in</text>
+    <text x="20" y="124" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#059669">React 19.3 · Editorial Vault</text>
+  </g>
+</svg>

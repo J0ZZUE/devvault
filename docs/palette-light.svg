@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 185" width="1280" height="185" role="img" aria-label="Sistema de color Editorial Vault — Modo claro">
+  <rect width="1280" height="185" rx="20" fill="#faf8ff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="36" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.8" fill="#334155">IDENTIDAD VISUAL · EDITORIAL VAULT TOKENS (LIGHT &amp; SEMANTIC SEVERITY)</text>
+  <g transform="translate(36, 58)">
+    <rect width="142" height="92" rx="14" fill="#0f1118" />
+    <text x="14" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#f8fafc">Obsidian</text>
+    <text x="14" y="81" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#94a3b8">#0F1118</text>
+  </g>
+  <g transform="translate(190, 58)">
+    <rect width="142" height="92" rx="14" fill="#161925" />
+    <text x="14" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#f8fafc">Vault Slate</text>
+    <text x="14" y="81" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#94a3b8">#161925</text>
+  </g>
+  <g transform="translate(344, 58)">
+    <rect width="142" height="92" rx="14" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="14" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">Alabaster</text>
+    <text x="14" y="81" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#475569">#FAF8FF</text>
+  </g>
+  <g transform="translate(498, 58)">
+    <rect width="142" height="92" rx="14" fill="#2563eb" />
+    <text x="14" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff">Electric Cobalt</text>
+    <text x="14" y="81" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#dbeafe">#2563EB</text>
+  </g>
+  <g transform="translate(652, 58)">
+    <rect width="142" height="92" rx="14" fill="#7c3aed" />
+    <text x="14" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff">Amethyst</text>
+    <text x="14" y="81" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#ede9fe">#7C3AED</text>
+  </g>
+  <g transform="translate(806, 58)">
+    <rect width="142" height="92" rx="14" fill="#059669" />
+    <text x="14" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff">Passed / Safe</text>
+    <text x="14" y="81" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#d1fae5">#059669</text>
+  </g>
+  <g transform="translate(960, 58)">
+    <rect width="142" height="92" rx="14" fill="#d97706" />
+    <text x="14" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff">Medium / Warn</text>
+    <text x="14" y="81" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#fef3c7">#D97706</text>
+  </g>
+  <g transform="translate(1114, 58)">
+    <rect width="130" height="92" rx="14" fill="#dc2626" />
+    <text x="14" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff">Critical / High</text>
+    <text x="14" y="81" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" fill="#fee2e2">#DC2626</text>
+  </g>
+</svg>

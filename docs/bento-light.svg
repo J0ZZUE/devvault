@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 210" width="1280" height="210" role="img" aria-label="Pilares clave de DevVault">
+  <defs>
+    <linearGradient id="cardL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f8faff" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(0, 8)">
+    <rect width="302" height="194" rx="18" fill="url(#cardL)" stroke="#3b82f6" stroke-opacity="0.32" stroke-width="1.2" />
+    <rect x="24" y="24" width="42" height="42" rx="12" fill="#3b82f6" fill-opacity="0.12" />
+    <text x="45" y="51" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="16" font-weight="700" fill="#2563eb">01</text>
+    <text x="24" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">Aislamiento Docker Real</text>
+    <text x="24" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" fill="#475569">Workers efímeros sin red ni</text>
+    <text x="24" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" fill="#475569">escritura sobre el repositorio.</text>
+    <text x="24" y="174" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" fill="#2563eb">--network=none · --read-only · OOM 137</text>
+  </g>
+  <g transform="translate(326, 8)">
+    <rect width="302" height="194" rx="18" fill="url(#cardL)" stroke="#7c3aed" stroke-opacity="0.32" stroke-width="1.2" />
+    <rect x="24" y="24" width="42" height="42" rx="12" fill="#7c3aed" fill-opacity="0.12" />
+    <text x="45" y="51" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="16" font-weight="700" fill="#6d28d9">02</text>
+    <text x="24" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">4 Analizadores por Digest</text>
+    <text x="24" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" fill="#475569">Imágenes fijadas por SHA-256</text>
+    <text x="24" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" fill="#475569">para resultados reproducibles.</text>
+    <text x="24" y="174" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" fill="#6d28d9">Syft · Semgrep · Betterleaks · OSV</text>
+  </g>
+  <g transform="translate(652, 8)">
+    <rect width="302" height="194" rx="18" fill="url(#cardL)" stroke="#10b981" stroke-opacity="0.32" stroke-width="1.2" />
+    <rect x="24" y="24" width="42" height="42" rx="12" fill="#10b981" fill-opacity="0.12" />
+    <text x="45" y="51" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="16" font-weight="700" fill="#059669">03</text>
+    <text x="24" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">GitHub Fetcher Confiable</text>
+    <text x="24" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" fill="#475569">App de solo lectura y extractor</text>
+    <text x="24" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" fill="#475569">POSIX tar contra path/symlink.</text>
+    <text x="24" y="174" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" fill="#059669">ISO-05..08 · RS256 · HMAC-SHA256</text>
+  </g>
+  <g transform="translate(978, 8)">
+    <rect width="302" height="194" rx="18" fill="url(#cardL)" stroke="#f59e0b" stroke-opacity="0.32" stroke-width="1.2" />
+    <rect x="24" y="24" width="42" height="42" rx="12" fill="#f59e0b" fill-opacity="0.12" />
+    <text x="45" y="51" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="16" font-weight="700" fill="#d97706">04</text>
+    <text x="24" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">IA y Reportes con Evidencia</text>
+    <text x="24" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" fill="#475569">Asistente opt-in con guardas</text>
+    <text x="24" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" fill="#475569">anti-injection y CSV seguro.</text>
+    <text x="24" y="174" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" fill="#d97706">Opt-in · RBAC · JSON / CSV / SPDX</text>
+  </g>
+</svg>
