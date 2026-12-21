@@ -6,6 +6,9 @@ const EnvSchema = z.object({
   CORS_ORIGIN: z.string().min(1).default('http://localhost:5173'),
   DATABASE_URL: z.string().min(1, 'DATABASE_URL es obligatoria'),
   REDIS_URL: z.string().min(1, 'REDIS_URL es obligatoria'),
+  GITHUB_APP_ID: z.string().optional(),
+  GITHUB_APP_PRIVATE_KEY_BASE64: z.string().optional(),
+  GITHUB_WEBHOOK_SECRET: z.string().optional(),
 });
 
 export type AppEnv = z.infer<typeof EnvSchema>;

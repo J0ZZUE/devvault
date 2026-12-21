@@ -7,7 +7,7 @@ import { validateEnv } from './config/env.js';
 
 async function bootstrap() {
   const env = validateEnv();
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { rawBody: true });
 
   app.setGlobalPrefix('api/v1');
   app.useGlobalFilters(new ProblemDetailsFilter());

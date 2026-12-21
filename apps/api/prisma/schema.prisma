@@ -15,6 +15,26 @@ enum WorkspaceRole {
   SECURITY_ANALYST
 }
 
+enum GitProvider {
+  GITHUB
+  GITLAB
+  BITBUCKET
+}
+
+enum InstallationStatus {
+  ACTIVE
+  SUSPENDED
+  REVOKED
+}
+
+enum SyncJobStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
 model User {
   id              String            @id @default(cuid())
   email           String            @unique
@@ -41,14 +61,16 @@ model Session {
 }
 
 model Workspace {
-  id          String            @id @default(cuid())
-  slug        String            @unique
-  name        String
-  isPersonal  Boolean           @default(false)
-  createdAt   DateTime          @default(now())
-  updatedAt   DateTime          @updatedAt
-  members     WorkspaceMember[]
-  auditEvents AuditEvent[]
+  id            String                    @id @default(cuid())
+  slug          String                    @unique
+  name          String
+  isPersonal    Boolean                   @default(false)
+  createdAt     DateTime                  @default(now())
+  updatedAt     DateTime                  @updatedAt
+  members       WorkspaceMember[]
+  auditEvents   AuditEvent[]
+  installations GitProviderInstallation[]
+  repositories  Repository[]
 }
 
 model WorkspaceMember {
@@ -77,4 +99,81 @@ model AuditEvent {
   actor        User?     @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
 
   @@index([workspaceId, createdAt])
+}
+
+model GitProviderInstallation {
+  id                     String             @id @default(cuid())
+  workspaceId            String
+  provider               GitProvider        @default(GITHUB)
+  externalInstallationId String
+  accountLogin           String
+  accountType            String             @default("User")
+  status                 InstallationStatus @default(ACTIVE)
+  permissions            Json               @default("{}")
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
+  revokedAt              DateTime?
+  workspace              Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  repositories           Repository[]
+
+  @@unique([provider, externalInstallationId])
+  @@index([workspaceId])
+}
+
+model Repository {
+  id             String                   @id @default(cuid())
+  workspaceId    String
+  installationId String?
+  provider       GitProvider              @default(GITHUB)
+  externalId     String
+  fullName       String
+  defaultBranch  String                   @default("main")
+  isPrivate      Boolean                  @default(false)
+  description    String?
+  lastSyncedAt   DateTime?
+  createdAt      DateTime                 @default(now())
+  updatedAt      DateTime                 @updatedAt
+  workspace      Workspace                @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  installation   GitProviderInstallation? @relation(fields: [installationId], references: [id], onDelete: SetNull)
+  branches       RepositoryBranch[]
+  syncJobs       SyncJob[]
+
+  @@unique([workspaceId, provider, externalId])
+  @@index([workspaceId])
+}
+
+model RepositoryBranch {
+  id           String     @id @default(cuid())
+  repositoryId String
+  name         String
+  headSha      String?
+  isDefault    Boolean    @default(false)
+  updatedAt    DateTime   @updatedAt
+  repository   Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+
+  @@unique([repositoryId, name])
+}
+
+model SyncJob {
+  id           String        @id @default(cuid())
+  repositoryId String
+  trigger      String        @default("manual")
+  status       SyncJobStatus @default(QUEUED)
+  errorMessage String?
+  startedAt    DateTime?
+  finishedAt   DateTime?
+  createdAt    DateTime      @default(now())
+  repository   Repository    @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+
+  @@index([repositoryId, createdAt])
+}
+
+model WebhookDelivery {
+  id             String      @id @default(cuid())
+  provider       GitProvider @default(GITHUB)
+  deliveryId     String      @unique
+  event          String
+  signatureValid Boolean     @default(true)
+  processedAt    DateTime    @default(now())
+  payloadSummary Json        @default("{}")
 }
