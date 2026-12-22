@@ -122,6 +122,12 @@ Evaluar la salud real de un repositorio suele exigir saltar entre GitHub, escán
 
 ## Recorrido visual
 
+### Acceso editorial y seguridad desde el primer píxel
+
+<p align="center">
+  <img src="docs/screenshots/auth-dark.png" alt="Pantalla de inicio de sesión y registro Editorial Vault con red hexagonal" width="100%" />
+</p>
+
 Capturas reales ejecutadas en **Dark Mode (`1440x900`)** sobre el workspace `showcase@devvault.local` poblado con **4 repositorios públicos reales de GitHub** (`expressjs/express`, `pallets/flask`, `gin-gonic/gin`, `colinhacks/zod`), `106` componentes SBOM y `10` hallazgos redactados:
 
 <table>
@@ -129,7 +135,7 @@ Capturas reales ejecutadas en **Dark Mode (`1440x900`)** sobre el workspace `sho
     <td width="50%" align="center">
       <img src="docs/screenshots/repositories-dark.png" alt="Catálogo de repositorios reales en DevVault" width="100%" />
       <br />
-      <sub><strong>Repositorios</strong> — Catálogo real de 4 repos públicos de GitHub (Node, Python, Go, TS) con estado de sincronización y disparo de análisis.</sub>
+      <sub><strong>Repositorios</strong> — Catálogo real de 4 repos públicos de GitHub (Node, Python, Go, TS) con ficha de detalle <code>ISO-06</code> y disparo de análisis.</sub>
     </td>
     <td width="50%" align="center">
       <img src="docs/screenshots/dependencies-dark.png" alt="Dependencias y SBOM SPDX en DevVault" width="100%" />
@@ -244,6 +250,21 @@ Ejecutado mediante [`scripts/benchmark-public-repos.mjs`](scripts/benchmark-publ
 | **Análisis y triage** | `POST /repositories/:id/analyses`, `GET /analyses/:runId`, `PATCH /findings/:id/triage` |
 | **Reportes y SBOM** | `GET /reports/overview`, `GET /reports/dependencies`, `GET /reports/compare`, `GET /reports/export` |
 | **Asistente IA (opt-in)** | `PATCH /workspaces/:id/ai-settings`, `POST /workspaces/:id/ai/query` |
+
+</details>
+
+<details>
+<summary><strong>Atajos de teclado y experiencia Editorial Vault</strong></summary>
+
+<br />
+
+| Función | Detalle |
+| :--- | :--- |
+| **`Ctrl + K` / `Cmd + K`** | Abre la paleta de comandos para saltar entre las 10 pestañas o cambiar tema |
+| **Auto-refresco en vivo** | Actualiza `/health` y contadores del workspace cada 30 s cuando la pestaña está visible |
+| **Login / Registro** | Fondo con red hexagonal y orbes ambientales, medidor de fortaleza de contraseña y tarjeta de aislamiento |
+| **Exportación PDF 1.4** | Generador editorial sin dependencias externas junto a JSON y CSV anti-formula injection |
+| **Accesibilidad** | Soporte completo para `prefers-reduced-motion`, foco visible y temas claro/oscuro reales |
 
 </details>
 

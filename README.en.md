@@ -122,6 +122,12 @@ Evaluating a software repository usually means jumping between GitHub, CLI scann
 
 ## Visual Tour
 
+### Editorial Access & Security From Pixel One
+
+<p align="center">
+  <img src="docs/screenshots/auth-dark.png" alt="Editorial Vault Login and Register screen with hexagonal lattice" width="100%" />
+</p>
+
 Real screenshots captured in **Dark Mode (`1440x900`)** on the `showcase@devvault.local` workspace populated with **4 real public GitHub repositories** (`expressjs/express`, `pallets/flask`, `gin-gonic/gin`, `colinhacks/zod`), `106` SBOM components, and `10` redacted findings:
 
 <table>

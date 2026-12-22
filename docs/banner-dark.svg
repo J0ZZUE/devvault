@@ -18,8 +18,8 @@
       <stop offset="0%" stop-color="#3b82f6" />
       <stop offset="100%" stop-color="#7c3aed" />
     </linearGradient>
-    <pattern id="gridDark" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#e2e8f0" fill-opacity="0.06" />
+    <pattern id="gridDark" width="56" height="96" patternUnits="userSpaceOnUse">
+      <path d="M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L28 96 M0 48 L0 80 L28 96 L56 80 L56 48" fill="none" stroke="#94a3b8" stroke-opacity="0.09" stroke-width="0.9" />
     </pattern>
     <filter id="cardShadow" x="-15%" y="-15%" width="135%" height="145%">
       <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.55" />
@@ -98,7 +98,7 @@
     </g>
     <g filter="url(#chipShadow)" transform="translate(212, 186)">
       <rect width="84" height="26" rx="13" fill="#161925" stroke="#f59e0b" stroke-opacity="0.55" />
-      <text x="42" y="17" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#fbbf24">SECRETS</text>
+      <text x="42" y="17" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#fbbf24">PDF 1.4</text>
     </g>
   </g>
 </svg>
