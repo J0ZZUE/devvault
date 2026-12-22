@@ -12,6 +12,8 @@ import {
   Menu,
   Moon,
   Plug,
+  RefreshCw,
+  Search,
   Settings,
   ShieldCheck,
   Sun,
@@ -73,7 +75,7 @@ const PAGE_TITLES: Record<NavItemId, { title: string; subtitle: string }> = {
   quality: { title: 'Calidad de código', subtitle: 'Métricas estáticas, mantenibilidad y cobertura' },
   dependencies: { title: 'Dependencias y SBOM', subtitle: 'Inventario SPDX de componentes generados por Syft' },
   assistant: { title: 'Asistente IA', subtitle: 'Consultas opt-in fundamentadas exclusivamente en evidencia' },
-  reports: { title: 'Informes y comparativas', subtitle: 'Exportación JSON/CSV y delta histórico entre ejecuciones' },
+  reports: { title: 'Informes y comparativas', subtitle: 'Exportación PDF/JSON/CSV y delta histórico entre ejecuciones' },
   integrations: { title: 'Integraciones', subtitle: 'GitHub App de solo lectura y estado de instalaciones' },
   settings: { title: 'Configuración del workspace', subtitle: 'Miembros, roles RBAC y registro de auditoría' },
 };
@@ -90,6 +92,10 @@ interface AppShellProps {
   onToggleTheme: () => void;
   connectionLabel: string;
   connectionOk: boolean | null;
+  lastUpdatedAt?: Date | null;
+  refreshing?: boolean;
+  onRefresh?: () => void;
+  onOpenPalette?: () => void;
   repositoriesCount: number;
   openFindingsCount: number;
   children: React.ReactNode;
@@ -116,6 +122,10 @@ export function AppShell({
   onToggleTheme,
   connectionLabel,
   connectionOk,
+  lastUpdatedAt,
+  refreshing = false,
+  onRefresh,
+  onOpenPalette,
   repositoriesCount,
   openFindingsCount,
   children,
@@ -366,8 +376,32 @@ export function AppShell({
             </div>
 
             <div className="flex items-center gap-2.5">
+              {onOpenPalette && (
+                <button
+                  type="button"
+                  onClick={onOpenPalette}
+                  aria-label="Abrir paleta de comandos"
+                  className="dv-btn-secondary hidden h-9 items-center gap-2 px-3 text-xs md:inline-flex"
+                  style={{ color: 'var(--dv-text-muted)' }}
+                >
+                  <Search size={13} />
+                  <span>Buscar...</span>
+                  <kbd
+                    className="dv-font-mono rounded border px-1.5 py-0.5 text-[10px]"
+                    style={{ borderColor: 'var(--dv-border)', background: 'var(--dv-surface-low)' }}
+                  >
+                    Ctrl K
+                  </kbd>
+                </button>
+              )}
+
               <span
-                className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium"
+                title={
+                  lastUpdatedAt
+                    ? `Última actualización: ${lastUpdatedAt.toLocaleTimeString('es-MX')}`
+                    : 'Estado de servicios'
+                }
+                className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium"
                 style={{
                   background: 'var(--dv-surface-low)',
                   borderColor: 'var(--dv-border)',
@@ -375,8 +409,14 @@ export function AppShell({
                 }}
               >
                 <span
-                  className="h-2 w-2 rounded-full"
+                  className={`h-2 w-2 rounded-full ${connectionOk ? 'dv-live-dot' : ''}`}
                   style={{
+                    color:
+                      connectionOk === null
+                        ? 'var(--dv-warning)'
+                        : connectionOk
+                          ? 'var(--dv-success)'
+                          : 'var(--dv-critical)',
                     background:
                       connectionOk === null
                         ? 'var(--dv-warning)'
@@ -387,6 +427,18 @@ export function AppShell({
                 />
                 {connectionLabel}
               </span>
+
+              {onRefresh && (
+                <button
+                  type="button"
+                  onClick={onRefresh}
+                  title="Actualizar estado"
+                  aria-label="Actualizar estado"
+                  className="dv-btn-secondary inline-flex h-9 w-9 items-center justify-center"
+                >
+                  <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} />
+                </button>
+              )}
 
               <button
                 type="button"
@@ -401,7 +453,11 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 p-6">{children}</main>
+        <main className="mx-auto w-full max-w-7xl flex-1 p-6">
+          <div key={activeNav} className="dv-page-enter">
+            {children}
+          </div>
+        </main>
       </div>
     </div>
   );

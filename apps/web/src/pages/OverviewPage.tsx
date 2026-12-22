@@ -106,7 +106,7 @@ export function OverviewPage({
         </div>
       )}
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="dv-stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <button type="button" onClick={() => onNavigate('repositories')} className="dv-card-interactive p-5 text-left">
           <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--dv-text-muted)' }}>
             Repositorios
@@ -190,7 +190,7 @@ export function OverviewPage({
                       <span className="dv-font-mono dv-tabular font-medium">{count}</span>
                     </div>
                     <div className="h-2 overflow-hidden rounded-full" style={{ background: 'var(--dv-surface-highest)' }}>
-                      <div className="h-full rounded-full transition-all" style={{ width: `${pct}%`, background: color }} />
+                      <div className="dv-bar-grow h-full rounded-full transition-all" style={{ width: `${pct}%`, background: color }} />
                     </div>
                   </div>
                 );

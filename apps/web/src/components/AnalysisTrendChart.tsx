@@ -100,6 +100,7 @@ export function AnalysisTrendChart({
               return (
                 <g key={`${d.label}-${idx}`}>
                   <rect
+                    className="dv-bar-rise"
                     x={cx - barW - 2}
                     y={padTop + chartH - sbomH}
                     width={barW}
@@ -111,6 +112,7 @@ export function AnalysisTrendChart({
                     <title>{`${d.label}: ${d.sbomCount} componentes SBOM`}</title>
                   </rect>
                   <rect
+                    className="dv-bar-rise"
                     x={cx + 2}
                     y={padTop + chartH - findH}
                     width={barW}

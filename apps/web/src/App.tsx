@@ -44,6 +44,8 @@ export function App() {
   const [navCounts, setNavCounts] = useState({ repositoriesCount: 0, openFindingsCount: 0 });
 
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [lastUpdatedAt, setLastUpdatedAt] = useState<Date | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [health, setHealth] = useState<HealthPayload | null>(null);
 
@@ -76,17 +78,23 @@ export function App() {
     }
   }, []);
 
-  const fetchHealth = useCallback(async () => {
-    setLoading(true);
+  const fetchHealth = useCallback(async (silent = false) => {
+    if (silent) {
+      setRefreshing(true);
+    } else {
+      setLoading(true);
+    }
     setError(null);
     try {
       const data = await apiRequest<HealthPayload>('/health');
       setHealth(data);
+      setLastUpdatedAt(new Date());
     } catch (err) {
       setHealth(null);
       setError(err instanceof Error ? err.message : 'Error de red');
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
   }, []);
 
@@ -95,23 +103,39 @@ export function App() {
     void fetchHealth();
   }, [loadSession, fetchHealth]);
 
+  const refreshCounts = useCallback(async (wsId: string) => {
+    try {
+      const ov = await apiRequest<{
+        repositoriesCount: number;
+        openFindingsBySeverity: Record<string, number>;
+      }>(`/workspaces/${wsId}/overview`);
+      setNavCounts({
+        repositoriesCount: ov.repositoriesCount,
+        openFindingsCount: Object.values(ov.openFindingsBySeverity).reduce((a, b) => a + b, 0),
+      });
+    } catch {
+      // conservar valores previos si falla el refresco silencioso
+    }
+  }, []);
+
   useEffect(() => {
     if (!activeWorkspaceId) {
       setNavCounts({ repositoriesCount: 0, openFindingsCount: 0 });
       return;
     }
-    void apiRequest<{
-      repositoriesCount: number;
-      openFindingsBySeverity: Record<string, number>;
-    }>(`/workspaces/${activeWorkspaceId}/overview`)
-      .then((ov) => {
-        setNavCounts({
-          repositoriesCount: ov.repositoriesCount,
-          openFindingsCount: Object.values(ov.openFindingsBySeverity).reduce((a, b) => a + b, 0),
-        });
-      })
-      .catch(() => setNavCounts({ repositoriesCount: 0, openFindingsCount: 0 }));
-  }, [activeWorkspaceId]);
+    void refreshCounts(activeWorkspaceId);
+  }, [activeWorkspaceId, refreshCounts]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      void fetchHealth(true);
+      if (activeWorkspaceId) {
+        void refreshCounts(activeWorkspaceId);
+      }
+    }, 30000);
+    return () => window.clearInterval(timer);
+  }, [activeWorkspaceId, fetchHealth, refreshCounts]);
 
   async function handleLogout() {
     try {
@@ -134,17 +158,26 @@ export function App() {
     );
   }
 
-  if (!user) {
-    return <AuthPage onAuthenticated={() => void loadSession()} />;
-  }
-
-  const activeWorkspace = workspaces.find((w) => w.id === activeWorkspaceId) ?? workspaces[0] ?? null;
   const connectionOk = loading ? null : health?.status === 'ok';
   const connectionLabel = loading
     ? 'Verificando...'
     : health?.status === 'ok'
       ? 'Servicios operativos'
       : 'Degradado / desconectado';
+
+  if (!user) {
+    return (
+      <AuthPage
+        onAuthenticated={() => void loadSession()}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        connectionOk={connectionOk}
+        connectionLabel={connectionLabel}
+      />
+    );
+  }
+
+  const activeWorkspace = workspaces.find((w) => w.id === activeWorkspaceId) ?? workspaces[0] ?? null;
 
   return (
     <AppShell
@@ -159,6 +192,13 @@ export function App() {
       onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
       connectionLabel={connectionLabel}
       connectionOk={connectionOk}
+      lastUpdatedAt={lastUpdatedAt}
+      refreshing={refreshing}
+      onRefresh={() => {
+        void fetchHealth(true);
+        if (activeWorkspaceId) void refreshCounts(activeWorkspaceId);
+      }}
+      onOpenPalette={() => setPaletteOpen(true)}
       repositoriesCount={navCounts.repositoriesCount}
       openFindingsCount={navCounts.openFindingsCount}
     >

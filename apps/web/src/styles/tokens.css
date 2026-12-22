@@ -221,7 +221,11 @@ body,
   border: 1px solid var(--dv-border);
   border-radius: 10px;
   font-weight: 500;
-  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 120ms ease-out;
+}
+
+.dv-btn-secondary:active {
+  transform: scale(0.985);
 }
 
 .dv-btn-secondary:hover {
@@ -317,6 +321,109 @@ body,
   border-radius: 16px;
   border: 1px dashed var(--dv-border-strong);
   background: var(--dv-surface-low);
+}
+
+@keyframes dvPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dvModalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes dvLivePulse {
+  0% {
+    box-shadow: 0 0 0 0 currentColor;
+    opacity: 0.9;
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+    opacity: 1;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+    opacity: 0.9;
+  }
+}
+
+@keyframes dvBarGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dvBarRise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.dv-page-enter {
+  animation: dvPageEnter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dv-modal-enter {
+  animation: dvModalEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dv-live-dot {
+  position: relative;
+  animation: dvLivePulse 2.4s ease-out infinite;
+}
+
+.dv-bar-grow {
+  transform-origin: left center;
+  animation: dvBarGrow 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dv-bar-rise {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: dvBarRise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dv-stagger > * {
+  animation: dvPageEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.dv-stagger > *:nth-child(2) {
+  animation-delay: 45ms;
+}
+.dv-stagger > *:nth-child(3) {
+  animation-delay: 90ms;
+}
+.dv-stagger > *:nth-child(4) {
+  animation-delay: 135ms;
+}
+.dv-stagger > *:nth-child(5) {
+  animation-delay: 180ms;
+}
+.dv-stagger > *:nth-child(6) {
+  animation-delay: 225ms;
+}
+
+.dv-grid-bg {
+  background-image: radial-gradient(var(--dv-border-strong) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 @media (prefers-reduced-motion: reduce) {

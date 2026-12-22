@@ -18,7 +18,9 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - **Pulido de portafolio (A + C)**:
   - Gráfica SVG de evolución por ejecución (`AnalysisTrendChart`) en **Overview**.
   - Ficha de detalle por repositorio (`RepositoryDetailModal`) con historial de corridas, insignia explicativa `ISO-06` y enlaces rápidos PDF/JSON/CSV.
-  - Paleta de comandos rápida (`Ctrl+K` / `Cmd+K`) para navegar entre las 10 pestañas y alternar temas claro/oscuro.
+  - Paleta de comandos rápida (`Ctrl+K` / `Cmd+K`) con botón disparador en la barra superior para navegar entre las 10 pestañas y alternar temas claro/oscuro.
+  - Pantalla de inicio de sesión y registro (`AuthPage`) rediseñada en layout editorial 2 columnas con selector animado, iconos, mostrar/ocultar contraseña y medidor de fortaleza en tiempo real.
+  - Auto-refresco en vivo cada 30 s (cuando la pestaña está visible), botón manual de actualización, indicador pulsante de estado (`dv-live-dot`) y transiciones suaves (`dv-page-enter`, `dv-modal-enter`, `dv-stagger`, `dv-bar-grow`, `dv-bar-rise`) con soporte para `prefers-reduced-motion`.
   - Opción configurable `skipSymlinks` en `extractTarBufferSafely` (mantiene `ISO-06` estricto por defecto).
 - **Trusted GitHub Snapshot Fetcher**: descarga real de tarballs de repositorios públicos/privados de GitHub con extractor POSIX tar puro en Node.js y protecciones `ISO-05..ISO-08`.
 - **Benchmark real multi-ecosistema**: ejecución sobre `expressjs/express`, `pallets/flask`, `gin-gonic/gin` y `colinhacks/zod` (donde la política `ISO-06` bloqueó el symlink real `.codex/skills`).

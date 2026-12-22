@@ -51,7 +51,7 @@ export function RepositoryDetailModal({
       onClick={onClose}
     >
       <div
-        className="dv-card w-full max-w-2xl p-6 shadow-2xl"
+        className="dv-card dv-modal-enter w-full max-w-2xl p-6 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">

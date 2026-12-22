@@ -87,7 +87,7 @@ export function CommandPalette({
       onClick={onClose}
     >
       <div
-        className="dv-card w-full max-w-lg overflow-hidden shadow-2xl"
+        className="dv-card dv-modal-enter w-full max-w-lg overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div
