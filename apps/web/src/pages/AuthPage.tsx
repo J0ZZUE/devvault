@@ -74,6 +74,42 @@ export function AuthPage({
 
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden">
+      {/* Layered Atmospheric Backdrop + Hex-Vault Lattice */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+        <div
+          className="dv-aurora-orb absolute -left-24 -top-28 h-[460px] w-[460px] rounded-full blur-[110px]"
+          style={{ background: 'rgba(59, 130, 246, 0.22)' }}
+        />
+        <div
+          className="dv-aurora-orb absolute -bottom-32 -right-24 h-[500px] w-[500px] rounded-full blur-[120px]"
+          style={{ background: 'rgba(124, 58, 237, 0.2)', animationDelay: '-6s' }}
+        />
+        <div
+          className="dv-aurora-orb absolute bottom-1/4 left-1/3 h-[280px] w-[280px] rounded-full blur-[100px]"
+          style={{ background: 'rgba(16, 185, 129, 0.1)', animationDelay: '-11s' }}
+        />
+        <svg
+          className="absolute inset-0 h-full w-full opacity-[0.08]"
+          xmlns="http://www.w3.org/2000/svg"
+          style={{
+            maskImage: 'radial-gradient(ellipse 75% 70% at 50% 45%, black 35%, transparent 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 75% 70% at 50% 45%, black 35%, transparent 100%)',
+          }}
+        >
+          <defs>
+            <pattern id="dvHexLattice" width="56" height="96" patternUnits="userSpaceOnUse">
+              <path
+                d="M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L28 96 M0 48 L0 80 L28 96 L56 80 L56 48"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="0.9"
+              />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#dvHexLattice)" />
+        </svg>
+      </div>
+
       {/* Top Bar */}
       <header
         className="dv-glass relative z-10 flex items-center justify-between border-b px-6 py-3.5"
@@ -124,9 +160,9 @@ export function AuthPage({
       </header>
 
       {/* Main Split Editorial Layout */}
-      <main className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 px-6 py-10 lg:grid-cols-12 lg:py-14">
+      <main className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 px-6 py-10 lg:grid-cols-12 lg:py-12">
         {/* Left Editorial Showcase */}
-        <section className="dv-grid-bg rounded-3xl p-6 sm:p-8 lg:col-span-7">
+        <section className="rounded-3xl p-4 sm:p-6 lg:col-span-7">
           <div className="dv-stagger space-y-6">
             <div>
               <span
@@ -173,29 +209,74 @@ export function AuthPage({
               </div>
             </div>
 
+            {/* Live Isolation Telemetry Card */}
             <div
-              className="rounded-2xl border p-4"
+              className="overflow-hidden rounded-2xl border shadow-lg"
               style={{
                 background: 'var(--dv-surface-lowest)',
-                borderColor: 'var(--dv-border)',
+                borderColor: 'var(--dv-border-strong)',
               }}
             >
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="dv-font-mono uppercase tracking-wider" style={{ color: 'var(--dv-text-muted)' }}>
-                  Postura de aislamiento
-                </span>
-                <span className="dv-badge dv-badge-success">ISO-04 / ISO-06 / ISO-09</span>
+              <div
+                className="flex items-center justify-between border-b px-4 py-2.5"
+                style={{ borderColor: 'var(--dv-border)', background: 'var(--dv-surface-low)' }}
+              >
+                <div className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: '#ef4444' }} />
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: '#f59e0b' }} />
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: '#10b981' }} />
+                  <span className="dv-font-mono ml-2 text-[11px]" style={{ color: 'var(--dv-text-muted)' }}>
+                    scan-runner --network=none --read-only
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="dv-badge dv-badge-success">ISO-04</span>
+                  <span className="dv-badge dv-badge-info">ISO-06</span>
+                  <span className="dv-badge dv-badge-warning">ISO-09</span>
+                </div>
               </div>
-              <p className="dv-font-mono mt-2 text-xs" style={{ color: 'var(--dv-text)' }}>
-                syft v1.18.1 · semgrep-ce 1.100.0 · betterleaks v2.0.3 · osv-scanner v2.0.0
-              </p>
+              <div className="dv-scan-beam h-[2px] w-full" style={{ background: 'var(--dv-border)' }} />
+              <div className="grid grid-cols-2 gap-2 p-4 sm:grid-cols-4">
+                {[
+                  { name: 'Syft', ver: 'v1.18.1', role: 'SBOM SPDX' },
+                  { name: 'Semgrep CE', ver: '1.100.0', role: 'SAST' },
+                  { name: 'Betterleaks', ver: 'v2.0.3', role: 'Secretos' },
+                  { name: 'OSV-Scanner', ver: 'v2.0.0', role: 'CVE Offline' },
+                ].map((tool) => (
+                  <div
+                    key={tool.name}
+                    className="rounded-xl border px-3 py-2"
+                    style={{ borderColor: 'var(--dv-border)', background: 'var(--dv-surface-low)' }}
+                  >
+                    <div className="text-xs font-semibold">{tool.name}</div>
+                    <div className="dv-font-mono mt-0.5 text-[10px]" style={{ color: 'var(--dv-primary)' }}>
+                      {tool.ver}
+                    </div>
+                    <div className="text-[10px]" style={{ color: 'var(--dv-text-muted)' }}>
+                      {tool.role}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
         {/* Right Liquid-Glass Auth Vault Card */}
         <section className="lg:col-span-5">
-          <div className="dv-glass dv-modal-enter rounded-3xl border p-7 shadow-2xl sm:p-8" style={{ borderColor: 'var(--dv-border-strong)' }}>
+          <div
+            className="dv-glass dv-modal-enter relative overflow-hidden rounded-3xl border p-7 shadow-2xl sm:p-8"
+            style={{ borderColor: 'var(--dv-border-strong)' }}
+          >
+            {/* Top specular accent bar */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+              style={{
+                background: 'linear-gradient(90deg, transparent, rgba(59,130,246,0.75), rgba(124,58,237,0.65), transparent)',
+              }}
+            />
+
             <div className="mb-6">
               <h2 className="dv-font-headline text-[30px] leading-tight">
                 {mode === 'login' ? 'Bienvenido de vuelta' : 'Crea tu bóveda'}
@@ -248,14 +329,13 @@ export function AuthPage({
             <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
               {mode === 'register' && (
                 <div className="dv-page-enter">
-                  <label htmlFor="dv-name" className="mb-1.5 block text-xs font-semibold">
+                  <label htmlFor="dv-name" className="dv-label mb-1.5 block">
                     Nombre completo
                   </label>
-                  <div className="relative">
+                  <div className="group relative">
                     <User
                       size={15}
-                      className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
-                      style={{ color: 'var(--dv-text-muted)' }}
+                      className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--dv-text-muted)] transition-colors group-focus-within:text-[var(--dv-primary)]"
                     />
                     <input
                       id="dv-name"
@@ -271,14 +351,13 @@ export function AuthPage({
               )}
 
               <div>
-                <label htmlFor="dv-email" className="mb-1.5 block text-xs font-semibold">
+                <label htmlFor="dv-email" className="dv-label mb-1.5 block">
                   Correo electrónico
                 </label>
-                <div className="relative">
+                <div className="group relative">
                   <Mail
                     size={15}
-                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
-                    style={{ color: 'var(--dv-text-muted)' }}
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--dv-text-muted)] transition-colors group-focus-within:text-[var(--dv-primary)]"
                   />
                   <input
                     id="dv-email"
@@ -293,14 +372,13 @@ export function AuthPage({
               </div>
 
               <div>
-                <label htmlFor="dv-password" className="mb-1.5 block text-xs font-semibold">
+                <label htmlFor="dv-password" className="dv-label mb-1.5 block">
                   Contraseña
                 </label>
-                <div className="relative">
+                <div className="group relative">
                   <Lock
                     size={15}
-                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
-                    style={{ color: 'var(--dv-text-muted)' }}
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--dv-text-muted)] transition-colors group-focus-within:text-[var(--dv-primary)]"
                   />
                   <input
                     id="dv-password"
@@ -329,7 +407,7 @@ export function AuthPage({
                       {[1, 2, 3, 4].map((step) => (
                         <span
                           key={step}
-                          className="h-1 rounded-full transition-colors duration-200"
+                          className="h-1 rounded-full transition-all duration-200"
                           style={{
                             background: step <= strength.score ? strength.color : 'var(--dv-surface-highest)',
                           }}

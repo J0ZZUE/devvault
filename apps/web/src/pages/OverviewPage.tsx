@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Zap,
 } from 'lucide-react';
+import { Activity, Boxes, ShieldAlert } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { AnalysisTrendChart } from '../components/AnalysisTrendChart';
 import type { NavItemId } from '../components/AppShell';
@@ -107,53 +108,80 @@ export function OverviewPage({
       )}
 
       <section className="dv-stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <button type="button" onClick={() => onNavigate('repositories')} className="dv-card-interactive p-5 text-left">
-          <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--dv-text-muted)' }}>
-            Repositorios
+        <button type="button" onClick={() => onNavigate('repositories')} className="dv-card-interactive group p-5 text-left">
+          <div className="flex items-center justify-between gap-2">
+            <span className="dv-label">Repositorios</span>
+            <span
+              className="flex h-8 w-8 items-center justify-center rounded-lg"
+              style={{ background: 'color-mix(in srgb, var(--dv-primary-container) 18%, transparent)', color: 'var(--dv-primary)' }}
+            >
+              <FolderGit2 size={15} />
+            </span>
           </div>
-          <div className="dv-font-headline dv-tabular mt-2 text-[40px] leading-none">
+          <div className="dv-font-headline dv-tabular mt-3 text-[40px] leading-none">
             {overview?.repositoriesCount ?? 0}
           </div>
-          <div className="mt-2 text-xs" style={{ color: 'var(--dv-primary)' }}>
+          <div className="mt-2.5 text-xs transition-transform duration-150 group-hover:translate-x-0.5" style={{ color: 'var(--dv-primary)' }}>
             Ver catálogo →
           </div>
         </button>
 
-        <button type="button" onClick={() => onNavigate('activity')} className="dv-card-interactive p-5 text-left">
-          <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--dv-text-muted)' }}>
-            Análisis ejecutados
+        <button type="button" onClick={() => onNavigate('activity')} className="dv-card-interactive group p-5 text-left">
+          <div className="flex items-center justify-between gap-2">
+            <span className="dv-label">Análisis ejecutados</span>
+            <span
+              className="flex h-8 w-8 items-center justify-center rounded-lg"
+              style={{ background: 'var(--dv-info-container)', color: 'var(--dv-on-info-container)' }}
+            >
+              <Activity size={15} />
+            </span>
           </div>
-          <div className="dv-font-headline dv-tabular mt-2 text-[40px] leading-none">
+          <div className="dv-font-headline dv-tabular mt-3 text-[40px] leading-none">
             {overview?.analysisRunsCount ?? 0}
           </div>
-          <div className="mt-2 text-xs" style={{ color: 'var(--dv-text-muted)' }}>
+          <div className="mt-2.5 text-xs" style={{ color: 'var(--dv-text-muted)' }}>
             Historial real del workspace
           </div>
         </button>
 
-        <button type="button" onClick={() => onNavigate('dependencies')} className="dv-card-interactive p-5 text-left">
-          <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--dv-text-muted)' }}>
-            Componentes SBOM
+        <button type="button" onClick={() => onNavigate('dependencies')} className="dv-card-interactive group p-5 text-left">
+          <div className="flex items-center justify-between gap-2">
+            <span className="dv-label">Componentes SBOM</span>
+            <span
+              className="flex h-8 w-8 items-center justify-center rounded-lg"
+              style={{ background: 'var(--dv-success-container)', color: 'var(--dv-on-success-container)' }}
+            >
+              <Boxes size={15} />
+            </span>
           </div>
-          <div className="dv-font-headline dv-tabular mt-2 text-[40px] leading-none">
+          <div className="dv-font-headline dv-tabular mt-3 text-[40px] leading-none">
             {overview?.totalDependencies ?? 0}
           </div>
-          <div className="mt-2 text-xs" style={{ color: 'var(--dv-text-muted)' }}>
+          <div className="mt-2.5 text-xs" style={{ color: 'var(--dv-text-muted)' }}>
             Inventario SPDX (Syft)
           </div>
         </button>
 
-        <button type="button" onClick={() => onNavigate('security')} className="dv-card-interactive p-5 text-left">
-          <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--dv-text-muted)' }}>
-            Hallazgos abiertos
+        <button type="button" onClick={() => onNavigate('security')} className="dv-card-interactive group p-5 text-left">
+          <div className="flex items-center justify-between gap-2">
+            <span className="dv-label">Hallazgos abiertos</span>
+            <span
+              className="flex h-8 w-8 items-center justify-center rounded-lg"
+              style={{
+                background: totalOpen > 0 ? 'var(--dv-warning-container)' : 'var(--dv-success-container)',
+                color: totalOpen > 0 ? 'var(--dv-on-warning-container)' : 'var(--dv-on-success-container)',
+              }}
+            >
+              <ShieldAlert size={15} />
+            </span>
           </div>
           <div
-            className="dv-font-headline dv-tabular mt-2 text-[40px] leading-none"
+            className="dv-font-headline dv-tabular mt-3 text-[40px] leading-none"
             style={{ color: totalOpen > 0 ? 'var(--dv-warning)' : 'var(--dv-success)' }}
           >
             {totalOpen}
           </div>
-          <div className="mt-2 text-xs" style={{ color: totalOpen > 0 ? 'var(--dv-warning)' : 'var(--dv-success)' }}>
+          <div className="mt-2.5 text-xs transition-transform duration-150 group-hover:translate-x-0.5" style={{ color: totalOpen > 0 ? 'var(--dv-warning)' : 'var(--dv-success)' }}>
             {totalOpen > 0 ? 'Requieren revisión →' : 'Sin hallazgos activos'}
           </div>
         </button>
