@@ -128,14 +128,14 @@ Evaluating a software repository usually means jumping between GitHub, CLI scann
   <img src="docs/screenshots/auth-dark.png" alt="Editorial Vault Login and Register screen with hexagonal lattice" width="100%" />
 </p>
 
-Real screenshots captured in **Dark Mode (`1440x900`)** on the `showcase@devvault.local` workspace populated with **4 real public GitHub repositories** (`expressjs/express`, `pallets/flask`, `gin-gonic/gin`, `colinhacks/zod`), `106` SBOM components, and `10` redacted findings:
+Real **Retina 2× (`2880×1800`)** screenshots captured on the `showcase@devvault.local` workspace populated with **4 real public GitHub repositories** (`expressjs/express`, `pallets/flask`, `gin-gonic/gin`, `colinhacks/zod`), `106` SBOM components, and `10` redacted findings:
 
 <table>
   <tr>
     <td width="50%" align="center">
       <img src="docs/screenshots/repositories-dark.png" alt="Real GitHub repository catalog in DevVault" width="100%" />
       <br />
-      <sub><strong>Repositories</strong> — Live catalog of 4 public GitHub repos (Node, Python, Go, TS) with sync status and scan triggers.</sub>
+      <sub><strong>Repositories</strong> — Live catalog of 4 public GitHub repos (Node, Python, Go, TS) with <code>ISO-06</code> detail modal and scan triggers.</sub>
     </td>
     <td width="50%" align="center">
       <img src="docs/screenshots/dependencies-dark.png" alt="Dependencies and SPDX SBOM in DevVault" width="100%" />
@@ -150,9 +150,21 @@ Real screenshots captured in **Dark Mode (`1440x900`)** on the `showcase@devvaul
       <sub><strong>Security Center</strong> — Triage view for redacted findings with severity distribution, rule metadata, and RBAC traceability.</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/screenshots/overview-light.png" alt="Overview Dashboard in Light Mode" width="100%" />
+      <img src="docs/screenshots/reports-dark.png" alt="PDF, JSON, CSV reports and run comparator" width="100%" />
       <br />
-      <sub><strong>Overview (Light Mode)</strong> — Dedicated Editorial Vault Alabaster (<code>#FAF8FF</code>) theme.</sub>
+      <sub><strong>Reports &amp; Exports</strong> — Zero-dep editorial <strong>PDF 1.4</strong> report, technical JSON, safe CSV, and historical run comparator.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/assistant-dark.png" alt="Opt-in AI Assistant with evidence citations" width="100%" />
+      <br />
+      <sub><strong>AI Assistant (opt-in)</strong> — Disabled by default; answers grounded in real workspace evidence with anti-injection guards.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/settings-dark.png" alt="Workspace Settings, RBAC, and Audit Log" width="100%" />
+      <br />
+      <sub><strong>Settings &amp; RBAC</strong> — Members, backend-enforced roles, and <code>AuditEvent</code> history.</sub>
     </td>
   </tr>
 </table>

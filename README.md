@@ -128,7 +128,7 @@ Evaluar la salud real de un repositorio suele exigir saltar entre GitHub, escán
   <img src="docs/screenshots/auth-dark.png" alt="Pantalla de inicio de sesión y registro Editorial Vault con red hexagonal" width="100%" />
 </p>
 
-Capturas reales ejecutadas en **Dark Mode (`1440x900`)** sobre el workspace `showcase@devvault.local` poblado con **4 repositorios públicos reales de GitHub** (`expressjs/express`, `pallets/flask`, `gin-gonic/gin`, `colinhacks/zod`), `106` componentes SBOM y `10` hallazgos redactados:
+Capturas reales en **alta resolución Retina 2× (`2880×1800`)** sobre el workspace `showcase@devvault.local` poblado con **4 repositorios públicos reales de GitHub** (`expressjs/express`, `pallets/flask`, `gin-gonic/gin`, `colinhacks/zod`), `106` componentes SBOM y `10` hallazgos redactados:
 
 <table>
   <tr>
@@ -150,9 +150,21 @@ Capturas reales ejecutadas en **Dark Mode (`1440x900`)** sobre el workspace `sho
       <sub><strong>Security Center</strong> — Triage de hallazgos redactados con severidad, regla, archivo, estado y trazabilidad RBAC.</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/screenshots/overview-light.png" alt="Panel de control en modo claro" width="100%" />
+      <img src="docs/screenshots/reports-dark.png" alt="Reportes PDF, JSON, CSV y comparador histórico" width="100%" />
       <br />
-      <sub><strong>Panel de control (Modo Claro)</strong> — Tema Editorial Vault Alabaster (<code>#FAF8FF</code>) completo, no una inversión automática.</sub>
+      <sub><strong>Reportes y exportación</strong> — Informe editorial <strong>PDF 1.4</strong>, JSON técnico, CSV seguro y comparador histórico de ejecuciones.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/assistant-dark.png" alt="Asistente IA opt-in con evidencia verificable" width="100%" />
+      <br />
+      <sub><strong>Asistente IA (opt-in)</strong> — Desactivado por defecto; respuestas ancladas a evidencia real y guardas anti-injection.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/settings-dark.png" alt="Configuración del workspace, RBAC y auditoría" width="100%" />
+      <br />
+      <sub><strong>Configuración y RBAC</strong> — Miembros, roles aplicados en backend y registro <code>AuditEvent</code>.</sub>
     </td>
   </tr>
 </table>
