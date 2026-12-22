@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { FindingStatus } from '@prisma/client';
 import { AuditService } from '../audit/audit.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { generateEditorialReportPdf } from './pdf-report.util.js';
 import {
   type ComparableComponent,
   diffFindings,
@@ -172,7 +173,7 @@ export class ReportsService {
     workspaceId: string,
     repositoryId: string,
     actorUserId: string,
-    format: 'json' | 'csv'
+    format: 'json' | 'csv' | 'pdf'
   ) {
     const repo = await this.prisma.repository.findFirst({
       where: { id: repositoryId, workspaceId },
@@ -205,6 +206,30 @@ export class ReportsService {
       resourceId: repo.id,
       metadata: { format, findingsCount: findings.length },
     });
+
+    if (format === 'pdf') {
+      const pdf = generateEditorialReportPdf({
+        repositoryName: repo.fullName,
+        defaultBranch: repo.defaultBranch,
+        generatedAt: new Date().toISOString(),
+        runId: latestRun?.id ?? null,
+        commitSha: latestRun?.id ?? null,
+        sbomComponentCount: latestSbom?.componentCount ?? 0,
+        findings: findings.map((f) => ({
+          severity: f.severity,
+          ruleId: f.title,
+          filePath: f.filePath,
+          status: f.status,
+          tool: f.sourceTool,
+        })),
+        disclaimer: REPORT_LIMITATIONS_DISCLAIMER,
+      });
+      return {
+        contentType: 'application/pdf',
+        filename: `devvault-report-${repo.id}.pdf`,
+        body: pdf,
+      };
+    }
 
     if (format === 'csv') {
       return {

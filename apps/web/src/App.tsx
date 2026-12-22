@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AppShell, type NavItemId } from './components/AppShell';
+import { CommandPalette } from './components/CommandPalette';
 import { apiRequest, type AuthUser, type MeResponse, type WorkspaceSummary } from './lib/api';
 import { ActivityPage } from './pages/ActivityPage';
 import { AssistantPage } from './pages/AssistantPage';
@@ -24,6 +25,18 @@ export function App() {
     return 'dark';
   });
   const [activeNav, setActiveNav] = useState<NavItemId>('overview');
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const [authLoading, setAuthLoading] = useState(true);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [workspaces, setWorkspaces] = useState<WorkspaceSummary[]>([]);
@@ -190,6 +203,13 @@ export function App() {
           </p>
         </div>
       )}
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onSelectNav={setActiveNav}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        theme={theme}
+      />
     </AppShell>
   );
 }

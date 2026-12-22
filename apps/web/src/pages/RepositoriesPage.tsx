@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AlertCircle, CheckCircle2, FolderGit2, Play, Plus, RefreshCw, Search } from 'lucide-react';
 import { ApiError, apiRequest, type WorkspaceSummary } from '../lib/api';
+import { RepositoryDetailModal, type RepoDetailTarget } from '../components/RepositoryDetailModal';
 
 interface RepoItem {
   id: string;
@@ -31,6 +32,7 @@ export function RepositoriesPage({ workspace }: { workspace: WorkspaceSummary })
   const [activeRunId, setActiveRunId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [selectedRepo, setSelectedRepo] = useState<RepoDetailTarget | null>(null);
 
   const canImport = ['OWNER', 'ADMIN', 'MAINTAINER'].includes(workspace.role);
   const canSync = ['OWNER', 'ADMIN', 'MAINTAINER', 'DEVELOPER'].includes(workspace.role);
@@ -365,6 +367,20 @@ export function RepositoriesPage({ workspace }: { workspace: WorkspaceSummary })
                     </button>
                     <button
                       type="button"
+                      onClick={() =>
+                        setSelectedRepo({
+                          id: repo.id,
+                          fullName: repo.fullName,
+                          defaultBranch: repo.defaultBranch,
+                          provider: 'GITHUB',
+                        })
+                      }
+                      className="dv-btn-secondary inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs"
+                    >
+                      Ver ficha
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => void handleSync(repo.id)}
                       className="dv-btn-secondary inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs"
                     >
@@ -377,6 +393,11 @@ export function RepositoriesPage({ workspace }: { workspace: WorkspaceSummary })
           })}
         </section>
       )}
+      <RepositoryDetailModal
+        workspaceId={workspace.id}
+        repo={selectedRepo}
+        onClose={() => setSelectedRepo(null)}
+      />
     </div>
   );
 }

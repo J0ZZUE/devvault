@@ -1,4 +1,4 @@
-import { BadRequestException, Controller, Get, Param, Query, Req, Res, UseGuards } from '@nestjs/common';
+import { BadRequestException, Controller, Get, Param, Query, Req, Res, StreamableFile, UseGuards } from '@nestjs/common';
 import { SessionAuthGuard } from '../auth/session-auth.guard.js';
 import { WorkspaceRoleGuard } from '../workspaces/workspace-role.guard.js';
 import { ReportsService } from './reports.service.js';
@@ -39,8 +39,8 @@ export class ReportsController {
     @Res({ passthrough: true }) res: any,
     @Query('format') format = 'json'
   ) {
-    if (format !== 'json' && format !== 'csv') {
-      throw new BadRequestException('Formato no soportado. Use json o csv.');
+    if (format !== 'json' && format !== 'csv' && format !== 'pdf') {
+      throw new BadRequestException('Formato no soportado. Use json, csv o pdf.');
     }
     const result = await this.reportsService.exportRepositoryReport(
       workspaceId,
@@ -50,6 +50,9 @@ export class ReportsController {
     );
     res.setHeader('Content-Type', result.contentType);
     res.setHeader('Content-Disposition', `attachment; filename="${result.filename}"`);
+    if (format === 'pdf') {
+      return new StreamableFile(result.body as Buffer);
+    }
     return result.body;
   }
 }

@@ -11,11 +11,16 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - **Autenticación, Workspaces y RBAC (`DV-02`)**: hashing con `scrypt`, sesiones revocables `HttpOnly`, roles (`OWNER`, `ADMIN`, `MAINTAINER`, `DEVELOPER`, `VIEWER`, `SECURITY_ANALYST`) y `AuditEvent`.
 - **Integración GitHub de solo lectura (`DV-03`)**: adaptador de GitHub App (`RS256` JWT), webhooks con validación HMAC-SHA256 sobre `rawBody`, deduplicación por `X-GitHub-Delivery` y catálogo de repositorios.
 - **Motor asíncrono de análisis (`DV-04 / DV-05`)**: colas BullMQ + Redis, `ScanRunnerService` con contenedores efímeros aislados (`--network=none`, `--read-only`, límites de CPU/RAM), triage de hallazgos y artefactos SBOM SPDX.
-- **Reportes y exportación (`DV-06 / DV-08`)**: reportes `overview`, `dependencies` y comparador histórico `compare`, además de exportación segura JSON/CSV contra inyección de fórmulas.
+- **Reportes y exportación (`DV-06 / DV-08`)**: reportes `overview`, `dependencies`, comparador histórico `compare`, exportación segura JSON/CSV contra inyección de fórmulas e **informe editorial PDF** (`format=pdf`, generador PDF 1.4 sin dependencias externas).
 - **Asistente IA opt-in (`DV-09`)**: desactivado por defecto, guardas contra prompt-injection y fuga de secretos, respuestas ancladas a evidencia real del workspace.
 - **Contrato OpenAPI y documentación (`DV-10`)**: especificación `1.0.0-alpha`, ADRs y guía de configuración de GitHub App.
 - **Identidad visual Editorial Vault**: temas completos oscuro (`#0F1118`) y claro (`#FAF8FF`), tipografías `Instrument Serif` + `Instrument Sans` + `Source Code Pro`, emblema Hex-Vault y vistas `ActivityPage` / `QualityPage`.
-- **Trusted GitHub Snapshot Fetcher**: descarga real de tarballs de repositorios públicos/privados de GitHub con extractor POSIX tar puro en Node.js y protecciones `ISO-05..ISO-08` (path traversal, symlinks, límites de tamaño).
+- **Pulido de portafolio (A + C)**:
+  - Gráfica SVG de evolución por ejecución (`AnalysisTrendChart`) en **Overview**.
+  - Ficha de detalle por repositorio (`RepositoryDetailModal`) con historial de corridas, insignia explicativa `ISO-06` y enlaces rápidos PDF/JSON/CSV.
+  - Paleta de comandos rápida (`Ctrl+K` / `Cmd+K`) para navegar entre las 10 pestañas y alternar temas claro/oscuro.
+  - Opción configurable `skipSymlinks` en `extractTarBufferSafely` (mantiene `ISO-06` estricto por defecto).
+- **Trusted GitHub Snapshot Fetcher**: descarga real de tarballs de repositorios públicos/privados de GitHub con extractor POSIX tar puro en Node.js y protecciones `ISO-05..ISO-08`.
 - **Benchmark real multi-ecosistema**: ejecución sobre `expressjs/express`, `pallets/flask`, `gin-gonic/gin` y `colinhacks/zod` (donde la política `ISO-06` bloqueó el symlink real `.codex/skills`).
 
 ### Corregido

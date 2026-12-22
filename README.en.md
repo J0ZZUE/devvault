@@ -18,7 +18,7 @@
     <img src="https://img.shields.io/badge/Prisma-7.10-2D3748?style=flat-square&logo=prisma&logoColor=white" alt="Prisma 7.10" />
     <img src="https://img.shields.io/badge/PostgreSQL-18-336791?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 18" />
     <img src="https://img.shields.io/badge/Docker-Air--Gapped-0EA5E9?style=flat-square&logo=docker&logoColor=white" alt="Docker Air-Gapped" />
-    <img src="https://img.shields.io/badge/Unit%20%26%20Pilot-29%2F29%20passing-10B981?style=flat-square" alt="29/29 tests passing" />
+    <img src="https://img.shields.io/badge/Unit%20%26%20Pilot-31%2F31%20passing-10B981?style=flat-square" alt="31/31 tests passing" />
     <img src="https://img.shields.io/badge/E2E-5%2F5%20suites-7C3AED?style=flat-square" alt="5/5 E2E suites" />
     <img src="https://img.shields.io/badge/License-MIT-3B82F6?style=flat-square" alt="MIT License" />
   </p>
@@ -115,7 +115,8 @@ Evaluating a software repository usually means jumping between GitHub, CLI scann
 | **Mandatory secret redaction** | ✓ Betterleaks v2 `--redact` JSONL offline | ~ Risk of leaking raw secrets in logs |
 | **Historical run comparator** | ✓ Real diff of findings and SBOM | ✗ Ephemeral CLI output |
 | **Opt-in AI with guardrails** | ✓ Disabled by default + anti-injection | ✗ Implicit code transmission |
-| **Safe JSON/CSV exports** | ✓ Formula injection mitigation | ~ Unsanitized raw exports |
+| **Editorial PDF / JSON / Safe CSV reports** | ✓ Zero-dep PDF 1.4 generator + formula-safe CSV | ~ Unsanitized raw exports |
+| **Navigation & per-repo detail view** | ✓ `Ctrl+K` palette, SVG trend chart & `ISO-06` modal | ✗ Flat list with no drill-down |
 
 ---
 
@@ -174,7 +175,7 @@ Executed via [`scripts/benchmark-public-repos.mjs`](scripts/benchmark-public-rep
 | :--- | :---: | :--- |
 | `npm run typecheck` | `PASSED` | Strict TypeScript across the monorepo |
 | `npm run build` | `PASSED` | Production builds for `apps/api` and `apps/web` |
-| `npm run test` (Pilot + API Unit) | `PASSED` | **29/29 tests** (`13` pilot + `16` API unit) |
+| `npm run test` (Pilot + API Unit) | `PASSED` | **31/31 tests** (`13` pilot + `18` API unit, incl. PDF 1.4 & `skipSymlinks`) |
 | Live E2E (`auth-rbac`, `integrations-repos`, `analysis-engine`, `reports-and-compare`, `ai-assistant`) | `PASSED` | **5/5 suites** on real PostgreSQL 18 and Redis 7 |
 | `ISO-RO` / `ISO-04` (Read-only / No network) | `PASSED` | Docker Engine `29.10.1` blocks writes and egress |
 | `ISO-05..08` (Path traversal / symlinks / tar limits) | `PASSED` | Verified with fixture and real `colinhacks/zod` |

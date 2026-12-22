@@ -11,6 +11,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { AnalysisTrendChart } from '../components/AnalysisTrendChart';
 import type { NavItemId } from '../components/AppShell';
 import { apiRequest, type WorkspaceSummary } from '../lib/api';
 
@@ -157,6 +158,17 @@ export function OverviewPage({
           </div>
         </button>
       </section>
+
+      <AnalysisTrendChart
+        data={(overview?.recentRuns ?? []).map((run) => ({
+          label: run.repository?.fullName ?? run.id.slice(0, 8),
+          sbomCount: run._count?.sbomArtifacts ?? 0,
+          findingsCount: run._count?.findings ?? 0,
+          status: run.status,
+        }))}
+        title="Evolución por ejecución"
+        subtitle="Artefactos SBOM generados frente a hallazgos detectados por repositorio"
+      />
 
       <section className="grid gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">

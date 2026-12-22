@@ -12,6 +12,7 @@ export interface SnapshotLimits {
   maxFileSizeBytes: number;
   maxFileCount: number;
   maxTotalBytes: number;
+  skipSymlinks?: boolean;
 }
 
 export const DEFAULT_GITHUB_SNAPSHOT_LIMITS: SnapshotLimits = {
@@ -42,7 +43,7 @@ export function extractTarBufferSafely(
   tarBuffer: Buffer,
   destDir: string,
   customLimits: Partial<SnapshotLimits> = {}
-): { fileCount: number; totalBytes: number } {
+): { fileCount: number; totalBytes: number; skippedSymlinks: string[] } {
   const limits = { ...DEFAULT_GITHUB_SNAPSHOT_LIMITS, ...customLimits };
   const resolvedDest = path.resolve(destDir);
   fs.mkdirSync(resolvedDest, { recursive: true });
@@ -50,6 +51,7 @@ export function extractTarBufferSafely(
   let offset = 0;
   let fileCount = 0;
   let totalBytes = 0;
+  const skippedSymlinks: string[] = [];
 
   while (offset + 512 <= tarBuffer.length) {
     const header = tarBuffer.subarray(offset, offset + 512);
@@ -79,8 +81,12 @@ export function extractTarBufferSafely(
       continue;
     }
 
-    // ISO-06: bloquear symlinks y hardlinks
+    // ISO-06: bloquear symlinks y hardlinks (o registrar y omitir si skipSymlinks=true)
     if (typeflag === '1' || typeflag === '2') {
+      if (limits.skipSymlinks) {
+        skippedSymlinks.push(name);
+        continue;
+      }
       throw new Error(`Symlink/hardlink bloqueado por política de seguridad: ${name}`);
     }
 
@@ -125,7 +131,7 @@ export function extractTarBufferSafely(
     fs.writeFileSync(targetPath, tarBuffer.subarray(dataStart, dataEnd));
   }
 
-  return { fileCount, totalBytes };
+  return { fileCount, totalBytes, skippedSymlinks };
 }
 
 @Injectable()

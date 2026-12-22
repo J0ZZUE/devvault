@@ -1,4 +1,4 @@
-import { Download, FileJson, FileSpreadsheet, GitCompare } from 'lucide-react';
+import { Download, FileJson, FileSpreadsheet, FileText, GitCompare } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { ApiError, apiRequest, type WorkspaceSummary } from '../lib/api';
 
@@ -127,7 +127,38 @@ export function ReportsPage({ workspace }: { workspace: WorkspaceSummary }) {
           </select>
         </div>
 
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          <div
+            className="flex items-center justify-between rounded-xl border p-5"
+            style={{ borderColor: 'var(--dv-border)', background: 'var(--dv-surface)' }}
+          >
+            <div className="flex items-center gap-3">
+              <div
+                className="flex h-10 w-10 items-center justify-center rounded-xl"
+                style={{
+                  background: 'var(--dv-critical-container)',
+                  color: 'var(--dv-on-critical-container)',
+                }}
+              >
+                <FileText size={18} />
+              </div>
+              <div>
+                <div className="text-sm font-semibold">Informe editorial PDF</div>
+                <div className="text-xs" style={{ color: 'var(--dv-text-muted)' }}>
+                  Portada, analizadores por digest y hallazgos
+                </div>
+              </div>
+            </div>
+            {selectedRepoId && (
+              <a
+                href={`/api/v1/workspaces/${workspace.id}/repositories/${selectedRepoId}/reports/export?format=pdf`}
+                className="dv-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs"
+              >
+                <Download size={13} /> PDF
+              </a>
+            )}
+          </div>
+
           <div
             className="flex items-center justify-between rounded-xl border p-5"
             style={{ borderColor: 'var(--dv-border)', background: 'var(--dv-surface)' }}
