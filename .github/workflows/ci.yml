@@ -25,6 +25,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Generate Prisma client
+        env:
+          DATABASE_URL: postgresql://devvault:devvault@localhost:5432/devvault
+        run: npm run prisma:generate --workspace=@devvault/api
+
       - name: Run pilot security tests
         run: npm run test:pilot
 
