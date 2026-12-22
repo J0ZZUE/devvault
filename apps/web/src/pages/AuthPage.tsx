@@ -229,10 +229,10 @@ export function AuthPage({
                     scan-runner --network=none --read-only
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="dv-badge dv-badge-success">ISO-04</span>
-                  <span className="dv-badge dv-badge-info">ISO-06</span>
-                  <span className="dv-badge dv-badge-warning">ISO-09</span>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <span className="dv-badge dv-badge-success whitespace-nowrap">AIR-GAP</span>
+                  <span className="dv-badge dv-badge-info whitespace-nowrap">SYMLINK</span>
+                  <span className="dv-badge dv-badge-warning whitespace-nowrap">MEM-CAP</span>
                 </div>
               </div>
               <div className="dv-scan-beam h-[2px] w-full" style={{ background: 'var(--dv-border)' }} />

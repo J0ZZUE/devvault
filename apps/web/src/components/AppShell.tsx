@@ -43,26 +43,26 @@ const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Plataforma',
     items: [
-      { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-      { id: 'repositories', label: 'Repositories', icon: FolderGit2 },
-      { id: 'activity', label: 'Activity', icon: Activity },
+      { id: 'overview', label: 'Resumen', icon: LayoutDashboard },
+      { id: 'repositories', label: 'Repositorios', icon: FolderGit2 },
+      { id: 'activity', label: 'Actividad', icon: Activity },
     ],
   },
   {
     label: 'Inteligencia',
     items: [
-      { id: 'security', label: 'Security', icon: ShieldCheck },
-      { id: 'quality', label: 'Code Quality', icon: BarChart3 },
-      { id: 'dependencies', label: 'Dependencies', icon: Boxes },
-      { id: 'assistant', label: 'AI Assistant', icon: Bot },
-      { id: 'reports', label: 'Reports', icon: FileText },
+      { id: 'security', label: 'Seguridad', icon: ShieldCheck },
+      { id: 'quality', label: 'Calidad de código', icon: BarChart3 },
+      { id: 'dependencies', label: 'Dependencias', icon: Boxes },
+      { id: 'assistant', label: 'Asistente IA', icon: Bot },
+      { id: 'reports', label: 'Reportes', icon: FileText },
     ],
   },
   {
     label: 'Sistema',
     items: [
-      { id: 'integrations', label: 'Integrations', icon: Plug },
-      { id: 'settings', label: 'Workspace Settings', icon: Settings },
+      { id: 'integrations', label: 'Integraciones', icon: Plug },
+      { id: 'settings', label: 'Configuración', icon: Settings },
     ],
   },
 ];
@@ -168,7 +168,7 @@ export function AppShell({
                   >
                     {workspaces.map((ws) => (
                       <option key={ws.id} value={ws.id}>
-                        {ws.name} · {ws.role}
+                        {ws.name}
                       </option>
                     ))}
                   </select>
