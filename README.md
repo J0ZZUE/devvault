@@ -246,6 +246,17 @@ devvault/
 
 ---
 
+## Decisiones de diseño y trade-offs
+
+| Decisión | Por qué se eligió | Trade-off aceptado y mitigación |
+| :--- | :--- | :--- |
+| **4 contenedores fijados por `SHA-256` con `--network=none` y `--read-only`** ([`ADRs`](docs/adr/README.md)) | Reproducibilidad determinista y cero exfiltración al auditar repositorios no confiables. | Overhead de arranque por escáner y rotación explícita de digests; garantiza aislamiento real. |
+| **Redacción previa a persistencia + guardia anti-symlink** | Evita filtrar secretos crudos en base de datos, logs o reportes CSV/PDF. | El revisor inspecciona extractos redactados en lugar del secreto literal. |
+| **Generador editorial PDF 1.4 sin dependencias externas** | Sin Chromium headless en backend: menor memoria, superficie de ataque mínima y CI liviano. | Diseño más acotado frente a HTML/CSS arbitrario; prioriza estabilidad y portabilidad. |
+| **Orquestación asíncrona con BullMQ + NestJS + Prisma 7** | Aísla escaneos pesados de la API HTTP con colas y reintentos controlados. | Requiere operar worker y broker en producción. |
+
+---
+
 ## Inicio rápido
 
 ```bash
