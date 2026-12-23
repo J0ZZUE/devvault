@@ -96,6 +96,10 @@ Ejecutado mediante [`scripts/benchmark-public-repos.mjs`](scripts/benchmark-publ
 
 ## Recorrido visual Editorial Vault
 
+<p align="center">
+  <img src="docs/demo.gif" alt="Recorrido interactivo animado por DevVault" width="100%" />
+</p>
+
 ### Acceso editorial y seguridad desde el primer píxel
 
 <p align="center">
