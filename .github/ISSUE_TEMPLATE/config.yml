@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability
+    url: https://github.com/J0ZZUE/devvault/blob/main/SECURITY.md
+    about: Please report security issues responsibly following SECURITY.md.
+  - name: Questions & Architecture Discussions
+    url: https://github.com/J0ZZUE/devvault/discussions
+    about: Ask questions, propose RFCs, or discuss design trade-offs.
