@@ -261,6 +261,54 @@ devvault/
 
 ---
 
+## Casos de uso reales (Escenarios)
+
+<details open>
+<summary><strong>Escenario 1 — Auditoría air-gapped completa en <code>expressjs/express</code> y <code>gin-gonic/gin</code></strong></summary>
+
+```bash
+node scripts/benchmark-public-repos.mjs
+```
+
+```text
+[express] COMPLETED  68.8s  sbom=20  findings=1  isolation=--network=none,--read-only
+[flask]   COMPLETED  12.1s  sbom=39  findings=6  isolation=--network=none,--read-only
+[gin]     COMPLETED   8.1s  sbom=47  findings=3  isolation=--network=none,--read-only
+```
+
+</details>
+
+<details>
+<summary><strong>Escenario 2 — Bloqueo real de symlink en <code>colinhacks/zod</code></strong></summary>
+
+```text
+[zod] BLOCKED (Symlink)  2.0s  reason="External symlink detected: .codex/skills"
+      Docker mount aborted before scanner execution.
+```
+
+</details>
+
+<details>
+<summary><strong>Escenario 3 — Detección y redacción de secretos offline con Betterleaks</strong></summary>
+
+```json
+{"rule":"generic-api-key","file":"src/config.ts","line":14,"match":"API_KEY=[REDACTED]","offline":true}
+```
+
+</details>
+
+<details>
+<summary><strong>Escenario 4 — Exportación editorial PDF 1.4 y CSV protegido contra fórmulas</strong></summary>
+
+```text
+PDF  : editorial-report.pdf  (PDF 1.4 zero-dependency generator, no headless Chromium)
+CSV  : '=CMD|'/C calc'!A0'  -> neutralized with leading apostrophe before export
+```
+
+</details>
+
+---
+
 ## Inicio rápido
 
 ```bash
