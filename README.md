@@ -97,7 +97,7 @@ Ejecutado mediante [`scripts/benchmark-public-repos.mjs`](scripts/benchmark-publ
 ## Recorrido visual Editorial Vault
 
 <p align="center">
-  <img src="docs/demo.gif" alt="Recorrido interactivo animado por DevVault" width="100%" />
+  <img src="docs/demo.webp" alt="Demostración en vivo 24-bit de DevVault ejecutando pruebas reales (express, flask, gin y bloqueo symlink zod)" width="100%" />
 </p>
 
 ### Acceso editorial y seguridad desde el primer píxel
