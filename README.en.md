@@ -96,6 +96,10 @@ Executed via [`scripts/benchmark-public-repos.mjs`](scripts/benchmark-public-rep
 
 ## Editorial Vault Visual Tour
 
+<p align="center">
+  <img src="docs/demo.webp" alt="DevVault 24-bit live test walkthrough (express, flask, gin benchmark and zod symlink block)" width="100%" />
+</p>
+
 ### Editorial Sign-In & Security from the First Pixel
 
 <p align="center">
@@ -240,6 +244,61 @@ devvault/
 ├── pilot/scan-runner/            # Isolation verification harnesses
 ├── scripts/                      # Multi-ecosystem real benchmark runner
 └── tests/fixtures/corpus/        # Analyzer validation corpus
+```
+
+</details>
+
+---
+
+## Architectural Design Trade-offs
+
+| Decision | Why It Was Chosen | Accepted Trade-off & Mitigation |
+| :--- | :--- | :--- |
+| **4 `SHA-256`-pinned containers with `--network=none` & `--read-only`** ([`ADRs`](docs/adr/README.md)) | Deterministic reproducibility and zero exfiltration when auditing untrusted repos. | Startup overhead per scanner and explicit digest rotation; guarantees real isolation. |
+| **Pre-persistence secret redaction + symlink guard** | Prevents raw secrets from leaking into DB, logs, or CSV/PDF exports. | Reviewers inspect redacted excerpts rather than literal secret strings. |
+| **Zero-dependency PDF 1.4 editorial generator** | No headless Chromium in backend: lower memory, smaller attack surface, faster CI. | Focused layout scope compared to arbitrary HTML/CSS; prioritizes reliability. |
+| **Async orchestration with BullMQ + NestJS + Prisma 7** | Isolates heavy scans from HTTP API with controlled queues and retries. | Requires operating a worker and broker in production. |
+
+---
+
+## Real-World Usage Scenarios
+
+<details open>
+<summary><strong>Scenario 1 — Full air-gapped audit on <code>expressjs/express</code> & <code>gin-gonic/gin</code></strong></summary>
+
+```text
+[express] COMPLETED  68.8s  sbom=20  findings=1  isolation=--network=none,--read-only
+[flask]   COMPLETED  12.1s  sbom=39  findings=6  isolation=--network=none,--read-only
+[gin]     COMPLETED   8.1s  sbom=47  findings=3  isolation=--network=none,--read-only
+```
+
+</details>
+
+<details>
+<summary><strong>Scenario 2 — Real symlink attack block on <code>colinhacks/zod</code></strong></summary>
+
+```text
+[zod] BLOCKED (Symlink)  2.0s  reason="External symlink detected: .codex/skills"
+      Docker mount aborted before scanner execution.
+```
+
+</details>
+
+<details>
+<summary><strong>Scenario 3 — Offline secret detection & redaction (Betterleaks)</strong></summary>
+
+```json
+{"rule":"generic-api-key","file":"src/config.ts","line":14,"match":"API_KEY=[REDACTED]","offline":true}
+```
+
+</details>
+
+<details>
+<summary><strong>Scenario 4 — Zero-dependency PDF 1.4 & formula-safe CSV export</strong></summary>
+
+```text
+PDF  : editorial-report.pdf (PDF 1.4 zero-dep generator, no headless Chromium)
+CSV  : '=CMD|'/C calc'!A0' -> neutralized with leading apostrophe before export
 ```
 
 </details>
