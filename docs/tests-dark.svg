@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="195" viewBox="0 0 1280 195" role="img" aria-label="VERIFIED EXECUTION EVIDENCE · DEVVAULT v1.0.0">
+  <style>
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .pulse { animation: pulseDot 2.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  </style>
+  <rect width="1280" height="195" rx="20" fill="#090C12" stroke="#222A38" stroke-width="1.5"/>
+  <circle class="pulse" cx="42" cy="34" r="4" fill="#3DD68C"/>
+  <text x="54" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#8E9AAF">VERIFIED EXECUTION EVIDENCE · DEVVAULT v1.0.0</text>
+  
+  <g transform="translate(36, 58)">
+    <rect width="286" height="106" rx="14" fill="#10151E" stroke="#222A38" stroke-width="1"/>
+    <text x="20" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#3DD68C">UNIT &amp; PILOT SUITE</text>
+    <text x="20" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#F8FAFC">31 / 31</text>
+    <text x="20" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8E9AAF">NestJS 12 + Prisma 7 clean</text>
+  </g>
+  <g transform="translate(343, 58)">
+    <rect width="286" height="106" rx="14" fill="#10151E" stroke="#222A38" stroke-width="1"/>
+    <text x="20" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#3DD68C">LIVE E2E SUITES</text>
+    <text x="20" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#F8FAFC">5 / 5</text>
+    <text x="20" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8E9AAF">Auth, RBAC, triage, exports</text>
+  </g>
+  <g transform="translate(650, 58)">
+    <rect width="286" height="106" rx="14" fill="#10151E" stroke="#222A38" stroke-width="1"/>
+    <text x="20" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#818CF8">REAL REPOS AUDITED</text>
+    <text x="20" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#F8FAFC">106 SBOM</text>
+    <text x="20" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8E9AAF">express, flask, gin + zod block</text>
+  </g>
+  <g transform="translate(957, 58)">
+    <rect width="286" height="106" rx="14" fill="#10151E" stroke="#222A38" stroke-width="1"/>
+    <text x="20" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#36C2D6">CONTAINER ISOLATION</text>
+    <text x="20" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#F8FAFC">AIR-GAP</text>
+    <text x="20" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8E9AAF">--network=none · --read-only</text>
+  </g>
+</svg>

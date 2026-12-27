@@ -69,6 +69,14 @@
   </picture>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/tests-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/tests-light.svg" />
+    <img alt="Evidencia verificada de ejecución en DevVault" src="docs/tests-dark.svg" width="100%" />
+  </picture>
+</p>
+
 Ejecutado mediante [`scripts/benchmark-public-repos.mjs`](scripts/benchmark-public-repos.mjs) — reporte completo en [`docs/validation/public-repos-benchmark.md`](docs/validation/public-repos-benchmark.md):
 
 | Repositorio | Rama | Ecosistema | Estado | Duración | Componentes SBOM | Hallazgos |
