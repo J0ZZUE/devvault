@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-label="Scan duration, SPDX SBOM yield &amp; symlink defense">
+  <style>
+    @keyframes barGrow { from { transform: scaleX(0.15); opacity: 0.4; } to { transform: scaleX(1); opacity: 1; } }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .bar { transform-box: fill-box; transform-origin: left center; animation: barGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .pulse { animation: pulseDot 2.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .bar, .pulse { animation: none; transform: none; opacity: 1; }
+    }
+  </style>
+  <rect width="1200" height="310" rx="18" fill="#090C12" stroke="#222A38" stroke-width="1.5"/>
+  <rect x="28" y="0" width="84" height="3" rx="1.5" fill="#818CF8"/>
+  <circle class="pulse" cx="38" cy="30" r="4" fill="#3DD68C"/>
+  <text x="50" y="34" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#818CF8">REAL PUBLIC REPOSITORY BENCHMARK · AIR-GAPPED DOCKER (--network=none)</text>
+  <text x="28" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#F8FAFC">Scan duration, SPDX SBOM yield &amp; symlink defense</text>
+  <rect x="1030" y="22" width="142" height="24" rx="12" fill="#161D2A" stroke="#222A38" stroke-width="1"/>
+  <text x="1101" y="38" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#CBD5E1">31/31 UNIT · PASS</text>
+  
+  <g transform="translate(28, 78)">
+    <rect x="0" y="0" width="1144" height="44" rx="10" fill="#10151E" stroke="#222A38" stroke-width="1"/>
+    <circle cx="18" cy="22" r="4" fill="#3DD68C"/>
+    <text x="32" y="19" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">gin-gonic/gin (Go · master)</text>
+    <text x="32" y="34" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#8E9AAF">47 SPDX SBOM components · 3 findings · COMPLETED</text>
+    <text x="638" y="26" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#3DD68C">8.1 s</text>
+    <rect x="652" y="15" width="460" height="14" rx="7" fill="#161D2A" stroke="#222A38" stroke-width="0.8"/>
+    <rect class="bar" style="animation-delay:0.00s" x="652" y="15" width="83" height="14" rx="7" fill="#3DD68C" fill-opacity="0.9"/>
+    
+  </g>
+  <g transform="translate(28, 132)">
+    <rect x="0" y="0" width="1144" height="44" rx="10" fill="#10151E" stroke="#222A38" stroke-width="1"/>
+    <circle cx="18" cy="22" r="4" fill="#36C2D6"/>
+    <text x="32" y="19" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">pallets/flask (Python · main)</text>
+    <text x="32" y="34" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#8E9AAF">39 SPDX SBOM components · 6 findings · COMPLETED</text>
+    <text x="638" y="26" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#36C2D6">12.1 s</text>
+    <rect x="652" y="15" width="460" height="14" rx="7" fill="#161D2A" stroke="#222A38" stroke-width="0.8"/>
+    <rect class="bar" style="animation-delay:0.12s" x="652" y="15" width="120" height="14" rx="7" fill="#36C2D6" fill-opacity="0.9"/>
+    
+  </g>
+  <g transform="translate(28, 186)">
+    <rect x="0" y="0" width="1144" height="44" rx="10" fill="#10151E" stroke="#222A38" stroke-width="1"/>
+    <circle cx="18" cy="22" r="4" fill="#818CF8"/>
+    <text x="32" y="19" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">expressjs/express (Node.js · master)</text>
+    <text x="32" y="34" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#8E9AAF">20 SPDX SBOM components · 1 finding · COMPLETED</text>
+    <text x="638" y="26" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#818CF8">68.8 s</text>
+    <rect x="652" y="15" width="460" height="14" rx="7" fill="#161D2A" stroke="#222A38" stroke-width="0.8"/>
+    <rect class="bar" style="animation-delay:0.24s" x="652" y="15" width="423" height="14" rx="7" fill="#818CF8" fill-opacity="0.9"/>
+    
+  </g>
+  <g transform="translate(28, 240)">
+    <rect x="0" y="0" width="1144" height="44" rx="10" fill="#10151E" stroke="#222A38" stroke-width="1"/>
+    <circle cx="18" cy="22" r="4" fill="#EA7054"/>
+    <text x="32" y="19" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">colinhacks/zod (TypeScript · main)</text>
+    <text x="32" y="34" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#8E9AAF">Symlink .codex/skills rejected pre-mount · 31/31 unit + 5/5 E2E</text>
+    <text x="638" y="26" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#EA7054">2.0 s BLOCKED</text>
+    <rect x="652" y="15" width="460" height="14" rx="7" fill="#161D2A" stroke="#222A38" stroke-width="0.8"/>
+    <rect class="bar" style="animation-delay:0.36s" x="652" y="15" width="460" height="14" rx="7" fill="#EA7054" fill-opacity="0.9"/>
+    
+  </g>
+</svg>

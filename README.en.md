@@ -61,6 +61,14 @@
 
 ## Live Public Repository Benchmark
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/benchmarks-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/benchmarks-light.svg" />
+    <img alt="DevVault visual real public repository benchmark" src="docs/benchmarks-dark.svg" width="100%" />
+  </picture>
+</p>
+
 Executed via [`scripts/benchmark-public-repos.mjs`](scripts/benchmark-public-repos.mjs) — full report in [`docs/validation/public-repos-benchmark.md`](docs/validation/public-repos-benchmark.md):
 
 | Repository | Branch | Ecosystem | Status | Duration | SBOM Components | Findings |

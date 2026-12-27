@@ -61,6 +61,14 @@
 
 ## Benchmark en repositorios reales
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/benchmarks-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/benchmarks-light.svg" />
+    <img alt="Benchmark visual en repositorios públicos reales de DevVault" src="docs/benchmarks-dark.svg" width="100%" />
+  </picture>
+</p>
+
 Ejecutado mediante [`scripts/benchmark-public-repos.mjs`](scripts/benchmark-public-repos.mjs) — reporte completo en [`docs/validation/public-repos-benchmark.md`](docs/validation/public-repos-benchmark.md):
 
 | Repositorio | Rama | Ecosistema | Estado | Duración | Componentes SBOM | Hallazgos |
